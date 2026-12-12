@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MGNTR · Tienda</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">MGNTR</a>
+    <button class="btn ghost" id="openCart">Carro (<span id="cartCount">0</span>)</button>
+  </header>
+  <main>
+    <h1>Piezas disponibles · pocas unidades</h1>
+    <div class="grid" id="grid"><p class="empty">Cargando…</p></div>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-label="Carro">
+    <div class="head"><strong>Tu carro</strong><button class="btn ghost" id="closeCart">Cerrar</button></div>
+    <div class="body">
+      <div id="lines"></div>
+      <div class="total"><span>Total</span><span id="total">$0</span></div>
+      <form id="checkout">
+        <label for="name">Nombre</label><input id="name" required autocomplete="name">
+        <label for="email">Correo</label><input id="email" type="email" required autocomplete="email">
+        <label for="phone">Teléfono / WhatsApp</label><input id="phone" autocomplete="tel">
+        <label for="address">Dirección de despacho (o "retiro")</label><textarea id="address" rows="2"></textarea>
+        <label for="method">Forma de pago</label>
+        <select id="method"></select>
+        <div class="error" id="error" hidden></div>
+        <p><button class="btn" style="width:100%" id="pay">Comprar</button></p>
+      </form>
+    </div>
+  </aside>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MGNTR · Tu pedido</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header><a class="logo" href="/">MGNTR</a></header>
+  <main><h1 id="title">Tu pedido</h1><div class="notice" id="box">Cargando…</div></main>
+  <script>
+    const clp = (n) => '$' + Number(n).toLocaleString('es-CL');
+    const id = new URLSearchParams(location.search).get('id');
+    const saved = JSON.parse(sessionStorage.getItem('mgntr-order-' + id) || 'null');
+    const box = document.getElementById('box');
+    fetch('/api/orders/' + encodeURIComponent(id) + '/status').then((r) => r.json()).then((o) => {
+      document.getElementById('title').textContent = 'Pedido #' + o.id;
+      if (o.error) { box.textContent = o.error; return; }
+      if (o.status === 'pagado') { box.textContent = '¡Pago recibido! Gracias por tu compra. Te escribiremos para coordinar la entrega.'; return; }
+      if (o.status !== 'pendiente') { box.textContent = 'Este pedido está ' + o.status.replace('_', ' ') + '. Si tienes dudas, escríbenos.'; return; }
+      let text = 'Reservamos tus piezas. Total a pagar: ' + clp(o.total) + '.';
+      if (saved && saved.paymentMethod === 'transferencia') {
+        text += '\n\nTransfiere a:\n' + (saved.transferInfo || '(datos de transferencia por configurar)') +
+          '\n\nIndica "Pedido #' + o.id + '" en el comentario. La reserva dura hasta ' + new Date(saved.expiresAt.replace(' ', 'T') + 'Z').toLocaleString('es-CL') + '; si no recibimos el pago, las piezas vuelven a la venta.';
+        box.textContent = text;
+        if (saved.whatsapp) {
+          const a = document.createElement('a');
+          a.className = 'btn'; a.style.display = 'table'; a.style.marginTop = '16px'; a.style.textDecoration = 'none';
+          a.href = 'https://wa.me/' + saved.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent('Hola, envío comprobante del Pedido #' + o.id);
+          a.textContent = 'Enviar comprobante por WhatsApp';
+          box.appendChild(a);
+        }
+      } else {
+        box.textContent = text + '\n\nEstamos esperando la confirmación del pago. Recarga esta página en unos minutos.';
+      }
+    });
+  </script>
+</body>
+</html>
