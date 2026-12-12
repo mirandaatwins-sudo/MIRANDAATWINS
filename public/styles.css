@@ -40,3 +40,17 @@ td input { width:90px; padding:6px; }
 .tag.pagado { background:#d8f0df; color:var(--ok); }
 .tag.pendiente { background:#fdebd3; color:var(--warn); }
 .tag.pagado_sin_stock { background:#f9d2d2; color:#8a0b0b; }
+
+/* ---------- Portada ---------- */
+:root { --red:#d71f1a; }
+.hero { background:var(--red); color:#fff; }
+.hero-dots { display:block; width:100%; height:min(46vw, 440px); }
+.hero-lines { padding:0 clamp(16px,3vw,40px) 14px; font-weight:700; font-size:clamp(11px,1.4vw,16px); }
+.hero-lines p { display:flex; justify-content:space-between; margin:0 0 10px; }
+.hero-photo { line-height:0; }
+.hero-photo svg { width:100%; height:clamp(220px, 34vw, 420px); }
+header .btn.ghost { background:var(--paper); }
+@media (max-width: 600px) {
+  .hero-dots { height:62vw; }
+  .hero-lines p { flex-wrap:wrap; gap:2px 8px; justify-content:flex-start; }
+}
