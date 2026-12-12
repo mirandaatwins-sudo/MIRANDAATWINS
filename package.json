@@ -1,8 +1,8 @@
 {
-  "name": "mgntr-tienda",
+  "name": "oren-tienda",
   "version": "1.0.0",
   "private": true,
-  "description": "Tienda MGNTR con control de stock por producto",
+  "description": "Tienda O-REN con control de stock por producto",
   "main": "server.js",
   "engines": { "node": ">=22.13" },
   "scripts": {

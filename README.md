@@ -1,4 +1,4 @@
-# MGNTR · Tienda
+# O-REN · Tienda
 
 Tienda web para vender piezas de reventa con pocas unidades (3 o 4 por producto).
 
@@ -40,7 +40,7 @@ La primera vez se crean 3 productos de ejemplo que puedes editar u ocultar.
 | `DATOS_TRANSFERENCIA` | Texto con tus datos bancarios (banco, tipo y número de cuenta, RUT, nombre, correo). |
 | `WHATSAPP` | Tu número con código país, ej. `56912345678`. |
 | `MP_ACCESS_TOKEN` | Access token de producción de Mercado Pago (Tu negocio → Credenciales). Opcional. |
-| `BASE_URL` | Dirección pública de la tienda, ej. `https://mgntr.cl`. Necesaria para Mercado Pago. |
+| `BASE_URL` | Dirección pública de la tienda, ej. `https://oren.cl`. Necesaria para Mercado Pago. |
 | `DATA_DIR` | Carpeta donde se guardan la base de datos y las fotos (por defecto `./data`). |
 | `RESERVA_TRANSFERENCIA_MIN` / `RESERVA_MERCADOPAGO_MIN` | Minutos que dura una reserva (1440 y 30 por defecto). |
 

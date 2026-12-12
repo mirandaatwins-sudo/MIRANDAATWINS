@@ -73,7 +73,7 @@ test('pago que llega tarde, cuando ya se vendió a otra persona, queda marcado p
 });
 
 test('API: compras simultáneas nunca superan el stock', async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mgntr-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'oren-'));
   const s = createStore(path.join(dir, 't.db'));
   const p = s.addProduct({ name: 'Lentes', price: 12000, stock: 4 });
   const app = createApp(s, { dataDir: dir, adminPassword: 'x', reserveTransferMinutes: 60, reserveMpMinutes: 30 });

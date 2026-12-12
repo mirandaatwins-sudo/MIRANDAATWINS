@@ -1,11 +1,11 @@
 const clp = (n) => '$' + Number(n).toLocaleString('es-CL');
 const $ = (id) => document.getElementById(id);
 let products = [];
-let cart = JSON.parse(localStorage.getItem('mgntr-cart') || '{}'); // { productId: qty }
+let cart = JSON.parse(localStorage.getItem('oren-cart') || '{}'); // { productId: qty }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-function save() { localStorage.setItem('mgntr-cart', JSON.stringify(cart)); renderCart(); renderGrid(); }
+function save() { localStorage.setItem('oren-cart', JSON.stringify(cart)); renderCart(); renderGrid(); }
 
 function stockLabel(p) {
   if (p.stock <= 0) return '<span class="stock out">Agotado</span>';
@@ -38,7 +38,7 @@ function renderCart() {
     if (!p || p.stock <= 0) delete cart[id];
     else if (cart[id] > p.stock) cart[id] = p.stock;
   }
-  localStorage.setItem('mgntr-cart', JSON.stringify(cart));
+  localStorage.setItem('oren-cart', JSON.stringify(cart));
   const entries = Object.entries(cart);
   $('cartCount').textContent = entries.reduce((s, [, q]) => s + q, 0);
   $('lines').innerHTML = entries.length ? entries.map(([id, qty]) => {
@@ -89,9 +89,9 @@ $('checkout').addEventListener('submit', async (e) => {
       await load(); // refresca stock real
       return;
     }
-    cart = {}; localStorage.removeItem('mgntr-cart');
+    cart = {}; localStorage.removeItem('oren-cart');
     if (data.redirectUrl) { location.href = data.redirectUrl; return; }
-    sessionStorage.setItem('mgntr-order-' + data.orderId, JSON.stringify(data));
+    sessionStorage.setItem('oren-order-' + data.orderId, JSON.stringify(data));
     location.href = '/pedido.html?id=' + data.orderId;
   } finally {
     $('pay').disabled = false; $('pay').textContent = 'Comprar';

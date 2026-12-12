@@ -3,76 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MGNTR · Tienda</title>
+  <title>O-REN · Tienda</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header>
-    <a class="logo" href="/">MGNTR</a>
+    <a class="logo" href="/">O-REN</a>
     <button class="btn ghost" id="openCart">Carro (<span id="cartCount">0</span>)</button>
   </header>
-  <section class="hero" aria-label="MGNTR">
-    <canvas id="heroDots" class="hero-dots" aria-hidden="true"></canvas>
-    <div class="hero-lines">
-      <p><span>MGNTR</span><span>·</span><span>Piezas</span><span>únicas</span><span>en</span><span>pocas</span><span>unidades</span></p>
-      <p><span>Selección</span><span>de</span><span>reventa</span><span>·</span><span>Cuando</span><span>se</span><span>agota,</span><span>se</span><span>fue</span></p>
-    </div>
-    <div class="hero-photo" id="heroPhoto" aria-hidden="true">
-      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <filter id="blur" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
-          <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
-          <filter id="far"><feGaussianBlur stdDeviation="4"/></filter>
-          <filter id="glow" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
-          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .55 0"/></filter>
-          <linearGradient id="ceil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3733"/><stop offset="1" stop-color="#6d6963"/></linearGradient>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c877e"/><stop offset="1" stop-color="#5f5b55"/></linearGradient>
-          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a958c"/><stop offset=".4" stop-color="#b3ada2"/><stop offset="1" stop-color="#cfc9bd"/></linearGradient>
-          <linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b766e"/><stop offset=".35" stop-color="#c2bcb1"/><stop offset=".6" stop-color="#a9a398"/><stop offset="1" stop-color="#6a655e"/></linearGradient>
-          <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
-          <!-- siluetas: hombre con gorro, mujer con abrigo, hombre de pie, persona caminando -->
-          <path id="p1" d="M0-300c13 0 22 9 22 22 0 6-2 11-5 15l2 9c22 4 36 14 41 36l12 90c2 12-10 16-15 6l-12-62-1 70 7 118c1 14-18 15-21 2l-17-110h-4l-15 110c-3 13-22 12-21-2l6-118-1-70-12 62c-5 10-17 6-15-6l12-90c5-22 19-32 41-36l2-9c-3-4-5-9-5-15 0-13 9-22 22-22zM-26-284c8-10 44-10 52 0l14 4-14 4h-52z"/>
-          <path id="p2" d="M0-292c12 0 20 9 20 21 0 7-3 12-7 16l1 9c18 3 29 12 33 30l8 70 6 36c1 6-8 8-10 2l-12-48 14 128h-26l-6 94c0 10-16 10-16 0l-3-94h-6l-3 94c0 10-16 10-16 0l-6-94h-26l14-128-12 48c-2 6-11 4-10-2l6-36 8-70c4-18 15-27 33-30l1-9c-4-4-7-9-7-16 0-12 8-21 20-21z"/>
-          <path id="p3" d="M0-310c14 0 23 10 23 23 0 7-3 13-7 17l2 9c25 4 40 15 45 38l10 96c1 12-12 14-15 3l-10-64v72l8 124c1 14-20 15-22 1l-17-114h-6l-15 114c-2 14-23 13-22-1l7-124v-72l-10 64c-3 11-16 9-15-3l10-96c5-23 20-34 45-38l2-9c-4-4-7-10-7-17 0-13 9-23 23-23z"/>
-          <path id="p4" d="M4-286c12 0 21 9 21 21 0 7-3 12-7 16l2 9c20 4 32 14 36 33l6 50 26 50c4 9-6 15-12 7l-30-46 4 52 20 104c3 13-15 17-20 5l-30-100-22 100c-3 13-22 10-19-3l14-110 2-58-12 48c-3 10-16 7-14-3l10-70c4-19 16-29 36-33l2-9c-4-4-7-9-7-16 0-12 9-21 21-21z"/>
-        </defs>
-        <g id="drawnScene">
-          <rect width="1200" height="460" fill="url(#wall)"/>
-          <!-- techo en perspectiva -->
-          <path d="M0 0h1200v70L760 150H440L0 70z" fill="url(#ceil)"/>
-          <g filter="url(#glow)" opacity=".9"><path d="M60 40l330 82h40L120 34z" fill="#fff6d6"/><path d="M1140 40L810 122h-40L1080 34z" fill="#fff6d6"/><rect x="520" y="136" width="160" height="6" fill="#fff6d6"/></g>
-          <path d="M60 40l330 82h40L120 34z" fill="#fffbe9"/><path d="M1140 40L810 122h-40L1080 34z" fill="#fffbe9"/>
-          <!-- fondo lejano iluminado -->
-          <g filter="url(#far)"><rect x="440" y="150" width="320" height="140" fill="#d9d4c6"/><rect x="470" y="190" width="60" height="100" fill="#6f7f6a"/><rect x="560" y="170" width="120" height="120" fill="#4d5a5f"/><circle cx="620" cy="225" r="30" fill="#7c8a80"/></g>
-          <!-- piso -->
-          <path d="M0 460V300L440 290h320l440 10v160z" fill="url(#floorG)"/>
-          <path d="M440 290L0 420M760 290l440 130M520 290L330 460M680 290l190 170M600 290v170" stroke="#8f8a80" stroke-width="1.2" opacity=".5"/>
-          <!-- columnas -->
-          <g filter="url(#soft)">
-            <rect x="140" y="58" width="96" height="252" fill="url(#col)"/><ellipse cx="188" cy="310" rx="48" ry="8" fill="#55514b" opacity=".5"/>
-            <rect x="330" y="104" width="58" height="190" fill="url(#col)"/>
-            <rect x="820" y="104" width="58" height="190" fill="url(#col)"/>
-            <rect x="960" y="58" width="96" height="252" fill="url(#col)"/><ellipse cx="1008" cy="310" rx="48" ry="8" fill="#55514b" opacity=".5"/>
-          </g>
-          <!-- poste con letrero y paradero -->
-          <rect x="694" y="70" width="9" height="300" fill="#a7a299"/><rect x="684" y="150" width="30" height="34" fill="#e8d34a" opacity=".85"/><rect x="684" y="138" width="30" height="10" fill="#2f6b4a"/>
-          <rect x="1090" y="150" width="110" height="10" fill="#2b2926"/><rect x="1100" y="160" width="6" height="200" fill="#2b2926"/><rect x="1110" y="170" width="90" height="120" fill="#cfd6d2" opacity=".35"/>
-        </g>
-        <!-- sombras de las personas en el piso -->
-        <g fill="#3d3a35" opacity=".22" filter="url(#blur)">
-          <ellipse cx="80" cy="414" rx="60" ry="9"/><ellipse cx="300" cy="420" rx="60" ry="9"/><ellipse cx="560" cy="426" rx="64" ry="10"/><ellipse cx="860" cy="410" rx="54" ry="8"/>
-        </g>
-        <g fill="#d71f1a" filter="url(#blur)" opacity=".88">
-          <use href="#p1" transform="translate(80 412) scale(.95)"/>
-          <use href="#p2" transform="translate(300 418)"/>
-          <rect x="380" y="344" width="58" height="80" rx="8"/>
-          <use href="#p3" transform="translate(560 424)"/>
-          <use href="#p4" transform="translate(860 408) scale(.92)"/>
-        </g>
-        <rect width="1200" height="460" fill="url(#vig)"/>
-        <rect width="1200" height="460" filter="url(#grain)" opacity=".35" style="mix-blend-mode:overlay"/>
-      </svg>
-    </div>
+  <section class="hero" aria-label="O-REN · piezas que se van">
+    <div class="xw" id="xw" aria-hidden="true"></div>
+    <div class="hero-title"><span>o-ren</span><span>piezas que se van</span></div>
   </section>
   <main>
     <h1>Piezas disponibles · pocas unidades</h1>

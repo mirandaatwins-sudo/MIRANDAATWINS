@@ -1,4 +1,4 @@
-// Servidor de la tienda MGNTR.
+// Servidor de la tienda O-REN.
 // Configuración por variables de entorno (ver README.md).
 const express = require('express');
 const multer = require('multer');
@@ -130,7 +130,7 @@ function createApp(store, cfg = config) {
     const ok = cfg.adminPassword && pass.length === cfg.adminPassword.length &&
       crypto.timingSafeEqual(Buffer.from(pass), Buffer.from(cfg.adminPassword));
     if (ok) return next();
-    res.set('WWW-Authenticate', 'Basic realm="MGNTR admin"');
+    res.set('WWW-Authenticate', 'Basic realm="O-REN admin"');
     res.status(401).send(cfg.adminPassword ? 'Acceso restringido' : 'Configura ADMIN_PASSWORD para usar el panel');
   }
 
@@ -206,9 +206,11 @@ async function createMpPreference(order, cfg) {
 
 function seedIfEmpty(store) {
   if (store.listAllProducts().length) return;
-  store.addProduct({ name: 'Pieza de ejemplo 1', description: 'Reemplaza este producto desde /admin.', price: 19990, stock: 4, image: '/img/ejemplo.svg' });
-  store.addProduct({ name: 'Pieza de ejemplo 2', description: 'Reemplaza este producto desde /admin.', price: 24990, stock: 3, image: '/img/ejemplo.svg' });
-  store.addProduct({ name: 'Pieza de ejemplo 3', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/ejemplo.svg' });
+  const d = 'Producto de ejemplo: reemplázalo desde /admin.';
+  store.addProduct({ name: 'Chaqueta vintage', description: d, price: 34990, stock: 4, image: '/img/chaqueta.svg' });
+  store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg' });
+  store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg' });
+  store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg' });
 }
 
 if (require.main === module) {
@@ -220,7 +222,7 @@ if (require.main === module) {
   }, 60 * 1000).unref();
   store.expireOverdue();
   if (!config.adminPassword) console.warn('Aviso: ADMIN_PASSWORD no está configurada; el panel /admin está bloqueado.');
-  createApp(store).listen(config.port, () => console.log(`MGNTR tienda en http://localhost:${config.port}`));
+  createApp(store).listen(config.port, () => console.log(`O-REN tienda en http://localhost:${config.port}`));
 }
 
 module.exports = { createApp, seedIfEmpty };
