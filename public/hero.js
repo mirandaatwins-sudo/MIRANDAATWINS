@@ -63,3 +63,12 @@
   let t;
   window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 100); });
 })();
+
+// Foto real opcional detrás de las siluetas: basta con subir public/img/calle.jpg
+(function () {
+  const box = document.getElementById('heroPhoto');
+  if (!box) return;
+  const img = new Image();
+  img.onload = () => box.classList.add('has-photo');
+  img.src = '/img/calle.jpg';
+})();

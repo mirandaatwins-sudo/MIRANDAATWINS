@@ -54,3 +54,7 @@ header .btn.ghost { background:var(--paper); }
   .hero-dots { height:62vw; }
   .hero-lines p { flex-wrap:wrap; gap:2px 8px; justify-content:flex-start; }
 }
+.hero-photo svg { height:clamp(240px, 38vw, 460px); }
+/* Si existe public/img/calle.jpg se usa como foto de fondo real */
+.hero-photo.has-photo { background:url(/img/calle.jpg) center/cover; }
+.hero-photo.has-photo #drawnScene { display:none; }
