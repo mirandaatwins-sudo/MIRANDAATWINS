@@ -1,8 +1,8 @@
 /* o-ren · estilo editorial: papel, tinta y rojo lacre.
    Sin sombras, sin esquinas redondeadas: el espacio separa, no las cajas. */
 :root {
-  --ink:#0d0d0d; --paper:#f6f3ed; --bone:#ece6da; --cream:#efe8dc;
-  --red:#9e1419; --red-deep:#7d0f13; --muted:#6b6b6b; --line:#ddd6c8;
+  --ink:#0d0d0d; --paper:#ffffff; --bone:#f2f2f2; --cream:#f7f7f7;
+  --red:#9e1419; --red-deep:#7d0f13; --muted:#6b6b6b; --line:#e6e6e6;
   --ok:#1d6b3a; --warn:#9e1419;
   --track:.06em; --label:11px;
   --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -44,7 +44,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
 .hero-panel { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
 .hero-panel .label { position:absolute; top:14px; left:16px; }
 .hero-panel .label.r { left:auto; right:16px; }
-.hero-a { background:var(--bone); }
+.hero-a { background:var(--paper); }
 .hero-dog { width:min(62%, 820px); }
 .hero-dog.run { animation:correr 5.5s ease-in-out infinite alternate; }
 @keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
