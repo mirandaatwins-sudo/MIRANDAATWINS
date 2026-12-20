@@ -9,24 +9,30 @@ function save() { localStorage.setItem('oren-cart', JSON.stringify(cart)); rende
 
 function stockLabel(p) {
   if (p.stock <= 0) return '<span class="stock out">Agotado</span>';
-  if (p.stock === 1) return '<span class="stock low">¡Última unidad!</span>';
+  if (p.stock === 1) return '<span class="stock low">Última unidad</span>';
   return `<span class="stock ${p.stock <= 2 ? 'low' : ''}">Quedan ${p.stock}</span>`;
 }
 
 function renderGrid() {
-  if (!products.length) { $('grid').innerHTML = '<p class="empty">Pronto subiremos nuevas piezas.</p>'; return; }
+  const disponibles = products.filter((p) => p.stock > 0).length;
+  $('countLabel').textContent = products.length ? `${disponibles} de ${products.length} disponibles` : '';
+  if (!products.length) { $('grid').innerHTML = '<p class="empty label">Pronto subiremos nuevas piezas.</p>'; return; }
   $('grid').innerHTML = products.map((p) => {
     const inCart = cart[p.id] || 0;
     const canAdd = p.stock > inCart;
     return `<article class="card ${p.stock <= 0 ? 'soldout' : ''}">
-      <img src="${esc(p.image || '/img/ejemplo.svg')}" alt="${esc(p.name)}" loading="lazy">
-      <h2>${esc(p.name)}</h2>
-      ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-      <div class="price">${clp(p.price)}</div>
-      ${stockLabel(p)}
-      <button class="btn" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>
-        ${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya tienes todas las disponibles'}
-      </button>
+      <div class="meta"><h2>${esc(p.name)}</h2><span class="price">${clp(p.price)}</span></div>
+      <div class="ph">
+        <img src="${esc(p.image || '/img/ejemplo.svg')}" alt="${esc(p.name)}" loading="lazy">
+        ${p.stock === 1 ? '<img class="badge" src="/marca/sello-cera.png" alt="">' : ''}
+      </div>
+      ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
+      <div class="info">
+        ${stockLabel(p)}
+        <button class="link" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>
+          ${p.stock <= 0 ? 'Se fue' : canAdd ? 'Agregar +' : 'Ya las tienes todas'}
+        </button>
+      </div>
     </article>`;
   }).join('');
 }
@@ -56,6 +62,7 @@ function renderCart() {
 async function load() {
   const [prods, cfg] = await Promise.all([fetch('/api/products').then((r) => r.json()), fetch('/api/config').then((r) => r.json())]);
   products = prods;
+  if (cfg.whatsapp) { $('waLink').href = 'https://wa.me/' + String(cfg.whatsapp).replace(/\D/g, ''); $('waLink').hidden = false; }
   $('method').innerHTML = (cfg.mercadoPago ? '<option value="mercadopago">Mercado Pago (tarjeta, débito, crédito)</option>' : '') +
     '<option value="transferencia">Transferencia bancaria</option>';
   renderCart(); renderGrid();

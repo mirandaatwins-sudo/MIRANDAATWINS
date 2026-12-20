@@ -3,25 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>O-REN · Tienda</title>
+  <title>o-ren · piezas elegidas a mano</title>
+  <meta name="description" content="o-ren: piezas elegidas a mano, 3 o 4 unidades por modelo. Cuando se van, se van.">
+  <link rel="icon" href="/marca/galgo-durmiendo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <header>
-    <a class="logo" href="/">O-REN</a>
-    <button class="btn ghost" id="openCart">Carro (<span id="cartCount">0</span>)</button>
+<body class="tienda">
+  <header class="nav">
+    <nav class="nav-l">
+      <a href="#piezas">Piezas</a>
+      <a href="#como-comprar">Cómo comprar</a>
+    </nav>
+    <a class="nav-logo" href="/" aria-label="o-ren, inicio"><img src="/marca/logo-principal.png" alt="o-ren"></a>
+    <div class="nav-r">
+      <a href="https://wa.me/" id="waLink" target="_blank" rel="noopener" hidden>WhatsApp</a>
+      <button class="link" id="openCart">Carro (<span id="cartCount">0</span>)</button>
+    </div>
   </header>
-  <section class="hero" aria-label="O-REN · piezas que se van">
-    <div class="xw" id="xw" aria-hidden="true"></div>
-    <div class="hero-title"><span>o-ren</span><span>piezas que se van</span></div>
+
+  <section class="hero" aria-label="o-ren">
+    <div class="hero-panel hero-a">
+      <span class="label">Piezas / 01</span>
+      <img class="hero-dog" src="/marca/galgo-trama.png" alt="">
+    </div>
+    <div class="hero-panel hero-b">
+      <span class="label">3 o 4 por modelo</span>
+      <img class="hero-dog run" src="/marca/galgo-solido.png" alt="">
+    </div>
+    <div class="hero-mark" aria-hidden="true">
+      <img class="eco" src="/marca/eco-difuso.png" alt="">
+      <img class="wm" src="/marca/wordmark-negro.png" alt="">
+    </div>
+    <h1 class="sr-only">o-ren</h1>
+    <img class="hero-seal" src="/marca/sello-cera.png" alt="Sello o-ren">
+    <p class="hero-foot"><span>Piezas elegidas a mano</span><span>Cuando se van, se van</span></p>
   </section>
-  <main>
-    <h1>Piezas disponibles · pocas unidades</h1>
-    <div class="grid" id="grid"><p class="empty">Cargando…</p></div>
+
+  <section class="cinta" aria-hidden="true">
+    <div class="cinta-track">
+      <span>Pocas unidades</span><img src="/marca/galgo-sello-rojo.png" alt=""><span>Sin reposición</span><img src="/marca/galgo-sello-rojo.png" alt=""><span>Elegidas a mano</span><img src="/marca/galgo-sello-rojo.png" alt="">
+      <span>Pocas unidades</span><img src="/marca/galgo-sello-rojo.png" alt=""><span>Sin reposición</span><img src="/marca/galgo-sello-rojo.png" alt=""><span>Elegidas a mano</span><img src="/marca/galgo-sello-rojo.png" alt="">
+    </div>
+  </section>
+
+  <main id="piezas">
+    <div class="section-head"><span class="label">Piezas disponibles</span><span class="label muted" id="countLabel"></span></div>
+    <div class="grid" id="grid"><p class="empty label">Cargando…</p></div>
   </main>
 
+  <section class="poses" aria-label="o-ren">
+    <figure class="pose bone"><img src="/marca/galgo-sentado.png" alt=""><figcaption>Elegimos</figcaption></figure>
+    <figure class="pose cream"><img src="/marca/galgo-de-pie.png" alt=""><figcaption>Reservas</figcaption></figure>
+    <figure class="pose red"><img src="/marca/sello-cera.png" alt=""><figcaption>Sellamos</figcaption></figure>
+    <figure class="pose bone"><img src="/marca/galgo-saltando.png" alt=""><figcaption>Sale</figcaption></figure>
+    <figure class="pose ink"><img src="/marca/galgo-durmiendo.png" alt=""><figcaption>Agotado</figcaption></figure>
+  </section>
+
+  <section class="como" id="como-comprar">
+    <span class="label">Cómo comprar</span>
+    <ol>
+      <li><span class="n">01</span><strong>Elige tu pieza</strong><p>Cada modelo tiene 3 o 4 unidades. Lo que ves disponible es lo que queda de verdad.</p></li>
+      <li><span class="n">02</span><strong>Resérvala</strong><p>Al comprar, la pieza queda apartada para ti por 24 horas mientras haces la transferencia.</p></li>
+      <li><span class="n">03</span><strong>Manda el comprobante</strong><p>Envíalo por WhatsApp con tu número de pedido. Confirmamos y coordinamos el envío.</p></li>
+    </ol>
+  </section>
+
+  <footer class="pie">
+    <img class="pie-wm" src="/marca/wordmark-crema.png" alt="o-ren">
+    <div class="pie-row">
+      <span>Piezas elegidas a mano</span>
+      <span>Sin reposición</span>
+      <span>© o-ren</span>
+    </div>
+  </footer>
+
   <aside class="drawer" id="drawer" aria-label="Carro">
-    <div class="head"><strong>Tu carro</strong><button class="btn ghost" id="closeCart">Cerrar</button></div>
+    <div class="head"><span class="label">Tu carro</span><button class="link" id="closeCart">Cerrar</button></div>
     <div class="body">
       <div id="lines"></div>
       <div class="total"><span>Total</span><span id="total">$0</span></div>
@@ -37,7 +97,6 @@
       </form>
     </div>
   </aside>
-  <script src="/hero.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
