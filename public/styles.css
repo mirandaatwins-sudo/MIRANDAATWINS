@@ -55,10 +55,16 @@ button { font:inherit; cursor:pointer; color:inherit; }
 
 /* ---------- Cinta roja ---------- */
 .cinta { background:var(--ink); color:var(--paper); overflow:hidden; padding:12px 0; }
-.cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite; }
+.cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
 .cinta-track span { font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:.14em; white-space:nowrap; }
-.cinta-track img { height:22px; width:auto; }
+.cinta-track .galgo-run { display:block; flex:none; height:34px; aspect-ratio:267/120;
+  background:url(/marca/galgo-corriendo.png) 0 0 / 500% 100% no-repeat; animation:corre .5s steps(5) infinite; }
+.cinta-track .galgo-run:nth-of-type(2n) { animation-delay:-.2s; }
+.cinta-track .galgo-run:nth-of-type(3n) { animation-delay:-.3s; }
 @keyframes cinta { to { transform:translateX(-50%); } }
+/* Ciclo de carrera: 5 cuadros del galgo galopando */
+@keyframes corre { to { background-position:125% 0; } }
+}
 
 /* ---------- Grilla de piezas: sin espacios entre celdas ---------- */
 main { padding:60px 0 0; }
@@ -188,4 +194,4 @@ td input { width:90px; padding:6px 0; }
   .card .info .link { text-align:left; }
   .pie-row { flex-direction:column; gap:8px; }
 }
-@media (prefers-reduced-motion:reduce) { .hero-dog.run, .cinta-track { animation:none; } }
+@media (prefers-reduced-motion:reduce) { .hero-dog.run, .cinta-track, .cinta-track .galgo-run { animation:none; } }
