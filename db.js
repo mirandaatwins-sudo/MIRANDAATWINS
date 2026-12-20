@@ -55,6 +55,8 @@ function openDb(file) {
   // Migración: galería de fotos extra por producto (lista JSON de rutas).
   const cols = db.prepare('PRAGMA table_info(products)').all().map((c) => c.name);
   if (!cols.includes('gallery')) db.exec("ALTER TABLE products ADD COLUMN gallery TEXT NOT NULL DEFAULT '[]'");
+  // Migración: categoría de cada pieza (ropa, accesorios, calzado…).
+  if (!cols.includes('category')) db.exec("ALTER TABLE products ADD COLUMN category TEXT NOT NULL DEFAULT 'ropa'");
   return db;
 }
 
@@ -81,10 +83,10 @@ function createStore(file) {
   }
 
   const q = {
-    listPublic: db.prepare('SELECT id, name, description, price, stock, image, gallery FROM products WHERE active = 1 ORDER BY stock = 0, created_at DESC, id DESC'),
+    listPublic: db.prepare('SELECT id, name, description, price, stock, image, gallery, category FROM products WHERE active = 1 ORDER BY stock = 0, created_at DESC, id DESC'),
     listAll: db.prepare('SELECT * FROM products ORDER BY id DESC'),
     get: db.prepare('SELECT * FROM products WHERE id = ?'),
-    insert: db.prepare('INSERT INTO products (name, description, price, stock, image, active, gallery) VALUES (?, ?, ?, ?, ?, ?, ?)'),
+    insert: db.prepare('INSERT INTO products (name, description, price, stock, image, active, gallery, category) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'),
     take: db.prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND active = 1 AND stock >= ?'),
     give: db.prepare('UPDATE products SET stock = stock + ? WHERE id = ?'),
     insertOrder: db.prepare(`INSERT INTO orders (customer_name, email, phone, address, total, payment_method, expires_at)
@@ -106,13 +108,13 @@ function createStore(file) {
     listAllProducts: () => q.listAll.all().map(withGallery),
     getProduct: (id) => withGallery(q.get.get(id)),
 
-    addProduct({ name, description = '', price, stock, image = '', active = true, gallery = [] }) {
-      const r = q.insert.run(name, description, price, stock, image, active ? 1 : 0, JSON.stringify(gallery));
+    addProduct({ name, description = '', price, stock, image = '', active = true, gallery = [], category = 'ropa' }) {
+      const r = q.insert.run(name, description, price, stock, image, active ? 1 : 0, JSON.stringify(gallery), category);
       return withGallery(q.get.get(Number(r.lastInsertRowid)));
     },
 
     updateProduct(id, fields) {
-      const allowed = ['name', 'description', 'price', 'stock', 'image', 'active', 'gallery'];
+      const allowed = ['name', 'description', 'price', 'stock', 'image', 'active', 'gallery', 'category'];
       const sets = [];
       const values = [];
       for (const key of allowed) {

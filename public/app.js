@@ -1,6 +1,9 @@
 const clp = (n) => '$' + Number(n).toLocaleString('es-CL');
 const $ = (id) => document.getElementById(id);
 let products = [];
+let categoria = '';
+const CATEGORIAS = { ropa: 'Ropa', accesorios: 'Accesorios', calzado: 'Calzado' };
+const nombreCat = (c) => CATEGORIAS[c] || (c ? c[0].toUpperCase() + c.slice(1) : '');
 let cart = JSON.parse(localStorage.getItem('oren-cart') || '{}'); // { productId: qty }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -13,15 +16,24 @@ function stockLabel(p) {
   return `<span class="stock ${p.stock <= 2 ? 'low' : ''}">Quedan ${p.stock}</span>`;
 }
 
+function renderFiltros() {
+  const cats = [...new Set(products.map((p) => p.category || 'ropa'))];
+  $('filtros').innerHTML = ['', ...cats].map((c) =>
+    `<button class="link ${c === categoria ? 'on' : ''}" data-cat="${esc(c)}">${c ? esc(nombreCat(c)) : 'Todo'}</button>`).join('');
+  document.querySelectorAll('.nav [data-cat]').forEach((a) => a.classList.toggle('on', a.dataset.cat === categoria && categoria !== ''));
+}
+
 function renderGrid() {
-  const disponibles = products.filter((p) => p.stock > 0).length;
-  $('countLabel').textContent = products.length ? `${disponibles} de ${products.length} disponibles` : '';
-  if (!products.length) { $('grid').innerHTML = '<p class="empty label">Pronto subiremos nuevas piezas.</p>'; return; }
-  $('grid').innerHTML = products.map((p) => {
+  renderFiltros();
+  const lista = categoria ? products.filter((p) => (p.category || 'ropa') === categoria) : products;
+  const disponibles = lista.filter((p) => p.stock > 0).length;
+  $('countLabel').textContent = lista.length ? `${disponibles} de ${lista.length} disponibles` : '';
+  if (!lista.length) { $('grid').innerHTML = `<p class="empty label">${categoria ? 'Pronto subiremos ' + esc(nombreCat(categoria).toLowerCase()) + '.' : 'Pronto subiremos nuevas piezas.'}</p>`; return; }
+  $('grid').innerHTML = lista.map((p) => {
     const inCart = cart[p.id] || 0;
     const canAdd = p.stock > inCart;
     return `<article class="card ${p.stock <= 0 ? 'soldout' : ''}">
-      <div class="meta"><h2>${esc(p.name)}</h2><span class="price">${clp(p.price)}</span></div>
+      <div class="meta"><h2>${esc(p.name)}<small>${esc(nombreCat(p.category || 'ropa'))}</small></h2><span class="price">${clp(p.price)}</span></div>
       <div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.name)}">
         <img src="${esc(p.image || '/img/ejemplo.svg')}" alt="${esc(p.name)}" loading="lazy">
         ${p.gallery?.length ? `<img class="alt" src="${esc(p.gallery[0])}" alt="" loading="lazy">` : ''}
@@ -62,11 +74,14 @@ function renderCart() {
 
 async function load() {
   const [prods, cfg] = await Promise.all([fetch('/api/products').then((r) => r.json()), fetch('/api/config').then((r) => r.json())]);
+  const primera = !products.length;
   products = prods;
   if (cfg.whatsapp) { $('waLink').href = 'https://wa.me/' + String(cfg.whatsapp).replace(/\D/g, ''); $('waLink').hidden = false; }
   $('method').innerHTML = (cfg.mercadoPago ? '<option value="mercadopago">Mercado Pago (tarjeta, débito, crédito)</option>' : '') +
     '<option value="transferencia">Transferencia bancaria</option>';
+  if (primera && location.hash.slice(1) in CATEGORIAS) categoria = location.hash.slice(1);
   renderCart(); renderGrid();
+  if (primera && categoria) document.querySelector('#piezas .section-head').scrollIntoView();
 }
 
 function openProduct(id) {
@@ -92,7 +107,21 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.dataset?.open) openProduct(e.target.dataset.open);
 });
 
+function elegirCategoria(c, scroll) {
+  categoria = c in CATEGORIAS || products.some((p) => p.category === c) ? c : '';
+  renderGrid();
+  if (scroll) document.querySelector('#piezas .section-head').scrollIntoView({ behavior: 'smooth' });
+}
+function desdeHash() {
+  const h = location.hash.slice(1);
+  if (h === 'piezas') elegirCategoria('', false);
+  else if (h in CATEGORIAS) elegirCategoria(h, true);
+}
+addEventListener('hashchange', desdeHash);
+
 document.addEventListener('click', (e) => {
+  const f = e.target.closest('#filtros [data-cat]');
+  if (f) { history.replaceState(null, '', f.dataset.cat ? '#' + f.dataset.cat : '#piezas'); elegirCategoria(f.dataset.cat, false); return; }
   const ph = e.target.closest('[data-open]'); if (ph) { openProduct(ph.dataset.open); return; }
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.close !== undefined) { closeProduct(); return; }

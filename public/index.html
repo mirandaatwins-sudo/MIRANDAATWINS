@@ -14,7 +14,9 @@
 <body class="tienda">
   <header class="nav">
     <nav class="nav-l">
-      <a href="#piezas">Piezas</a>
+      <a href="#piezas" data-cat="">Piezas</a>
+      <a href="#ropa" data-cat="ropa">Ropa</a>
+      <a href="#accesorios" data-cat="accesorios">Accesorios</a>
       <a href="#como-comprar">Cómo comprar</a>
     </nav>
     <a class="nav-logo" href="/" aria-label="o-ren, inicio"><img src="/marca/logo-principal.png" alt="o-ren"></a>
@@ -44,7 +46,7 @@
   </section>
 
   <main id="piezas">
-    <div class="section-head"><span class="label">Piezas disponibles</span><span class="label muted" id="countLabel"></span></div>
+    <div class="section-head"><nav class="filtros" id="filtros" aria-label="Categorías"></nav><span class="label muted" id="countLabel"></span></div>
     <div class="grid" id="grid"><p class="empty label">Cargando…</p></div>
   </main>
 

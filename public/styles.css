@@ -68,7 +68,12 @@ button { font:inherit; cursor:pointer; color:inherit; }
 
 /* ---------- Grilla de piezas: sin espacios entre celdas ---------- */
 main { padding:60px 0 0; }
-.section-head { display:flex; justify-content:space-between; padding:0 16px 18px; }
+.section-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 16px; flex-wrap:wrap; padding:0 16px 18px; scroll-margin-top:96px; }
+#countLabel { white-space:nowrap; }
+.filtros { display:flex; flex-wrap:wrap; gap:18px; }
+.filtros .link { color:var(--muted); }
+.filtros .link.on, .nav a.on { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.card h2 small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
 .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
 .card { position:relative; display:flex; flex-direction:column; background:var(--paper); }
 .card .meta { display:flex; justify-content:space-between; gap:10px; padding:14px 16px 10px; }

@@ -147,6 +147,7 @@ function createApp(store, cfg = config) {
     if (body.description !== undefined) f.description = String(body.description).trim();
     if (body.price !== undefined) f.price = Math.max(0, Math.round(Number(body.price) || 0));
     if (body.stock !== undefined) f.stock = Math.max(0, Math.round(Number(body.stock) || 0));
+    if (body.category !== undefined) f.category = String(body.category).trim().toLowerCase() || 'ropa';
     if (body.active !== undefined) f.active = body.active === true || body.active === 'true' || body.active === 'on' || body.active === '1';
     if (file) f.image = `/uploads/${file.filename}`;
     if (files.gallery?.length) f.gallery = files.gallery.map((g) => `/uploads/${g.filename}`);
@@ -212,12 +213,12 @@ async function createMpPreference(order, cfg) {
 function seedIfEmpty(store) {
   if (store.listAllProducts().length) return;
   const d = 'Producto de ejemplo: reemplázalo desde /admin.';
-  store.addProduct({ name: 'Chaqueta vintage', description: d, price: 34990, stock: 4, image: '/img/chaqueta.svg' });
-  store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg' });
-  store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg' });
-  store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg' });
+  store.addProduct({ name: 'Chaqueta vintage', description: d, price: 34990, stock: 4, image: '/img/chaqueta.svg', category: 'ropa' });
+  store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg', category: 'accesorios' });
+  store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg', category: 'calzado' });
+  store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg', category: 'accesorios' });
   store.addProduct({
-    name: 'Jeans deshilachados', price: 39990, stock: 3,
+    name: 'Jeans deshilachados', price: 39990, stock: 3, category: 'ropa',
     description: 'Denim lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
     image: '/productos/jeans-frente.jpg',
     gallery: ['/productos/jeans-espalda.jpg', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
