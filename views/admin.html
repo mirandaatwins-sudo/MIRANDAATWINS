@@ -15,7 +15,8 @@
       <label>Descripción</label><textarea name="description" rows="2"></textarea>
       <label>Precio (CLP, sin puntos)</label><input name="price" type="number" min="1" required>
       <label>Stock (unidades)</label><input name="stock" type="number" min="0" value="3" required>
-      <label>Foto</label><input name="image" type="file" accept="image/*">
+      <label>Foto principal</label><input name="image" type="file" accept="image/*">
+      <label>Más fotos (espalda, detalles; hasta 8)</label><input name="gallery" type="file" accept="image/*" multiple>
       <div class="error" id="err" hidden></div>
       <p><button class="btn">Agregar</button></p>
     </form>
@@ -37,7 +38,7 @@
       const [products, orders] = await Promise.all([api('/products'), api('/orders')]);
       document.getElementById('products').innerHTML = products.map((p) => `<tr data-id="${p.id}">
         <td><img src="${esc(p.image || '/img/ejemplo.svg')}" width="56" height="56" style="object-fit:cover"></td>
-        <td><input name="name" value="${esc(p.name)}" style="width:100%"><br><small><input name="image" type="file" accept="image/*" style="width:auto"></small></td>
+        <td><input name="name" value="${esc(p.name)}" style="width:100%"><br><small>Principal: <input name="image" type="file" accept="image/*" style="width:auto"><br>Más fotos (${p.gallery.length}): <input name="gallery" type="file" accept="image/*" multiple style="width:auto"></small></td>
         <td><input name="price" type="number" value="${p.price}"></td>
         <td><input name="stock" type="number" min="0" value="${p.stock}"></td>
         <td><input name="active" type="checkbox" ${p.active ? 'checked' : ''} style="width:auto"></td>
@@ -64,6 +65,7 @@
         for (const n of ['name', 'price', 'stock']) fd.append(n, row.querySelector(`[name=${n}]`).value);
         fd.append('active', row.querySelector('[name=active]').checked);
         const f = row.querySelector('[name=image]').files[0]; if (f) fd.append('image', f);
+        for (const g of row.querySelector('[name=gallery]').files) fd.append('gallery', g);
         await api('/products/' + b.dataset.save, { method: 'PATCH', body: fd }); load();
       }
       if (b.dataset.paid && confirm('¿Confirmas que recibiste el pago del pedido #' + b.dataset.paid + '?')) { await api('/orders/' + b.dataset.paid + '/paid', { method: 'POST' }); load(); }

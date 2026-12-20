@@ -138,7 +138,10 @@ function createApp(store, cfg = config) {
   admin.use(requireAdmin);
   admin.get('/products', (_req, res) => res.json(store.listAllProducts()));
 
-  function productFields(body, file) {
+  const photos = upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery', maxCount: 8 }]);
+
+  function productFields(body, files = {}) {
+    const file = files.image?.[0];
     const f = {};
     if (body.name !== undefined) f.name = String(body.name).trim();
     if (body.description !== undefined) f.description = String(body.description).trim();
@@ -146,17 +149,19 @@ function createApp(store, cfg = config) {
     if (body.stock !== undefined) f.stock = Math.max(0, Math.round(Number(body.stock) || 0));
     if (body.active !== undefined) f.active = body.active === true || body.active === 'true' || body.active === 'on' || body.active === '1';
     if (file) f.image = `/uploads/${file.filename}`;
+    if (files.gallery?.length) f.gallery = files.gallery.map((g) => `/uploads/${g.filename}`);
+    if (body.clearGallery === 'true') f.gallery = [];
     return f;
   }
 
-  admin.post('/products', upload.single('image'), (req, res) => {
-    const f = productFields(req.body, req.file);
+  admin.post('/products', photos, (req, res) => {
+    const f = productFields(req.body, req.files);
     if (!f.name || !f.price) return res.status(400).json({ error: 'Nombre y precio son obligatorios' });
     res.json(store.addProduct({ ...f, stock: f.stock ?? 0, active: f.active ?? true }));
   });
 
-  admin.patch('/products/:id', upload.single('image'), (req, res) => {
-    const p = store.updateProduct(Number(req.params.id), productFields(req.body, req.file));
+  admin.patch('/products/:id', photos, (req, res) => {
+    const p = store.updateProduct(Number(req.params.id), productFields(req.body, req.files));
     if (!p) return res.status(404).json({ error: 'Producto no existe' });
     res.json(p);
   });
@@ -211,6 +216,12 @@ function seedIfEmpty(store) {
   store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg' });
   store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg' });
   store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg' });
+  store.addProduct({
+    name: 'Jeans deshilachados', price: 39990, stock: 3,
+    description: 'Denim lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
+    image: '/productos/jeans-frente.jpg',
+    gallery: ['/productos/jeans-espalda.jpg', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
+  });
 }
 
 if (require.main === module) {

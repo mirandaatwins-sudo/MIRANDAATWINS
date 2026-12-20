@@ -22,8 +22,9 @@ function renderGrid() {
     const canAdd = p.stock > inCart;
     return `<article class="card ${p.stock <= 0 ? 'soldout' : ''}">
       <div class="meta"><h2>${esc(p.name)}</h2><span class="price">${clp(p.price)}</span></div>
-      <div class="ph">
+      <div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.name)}">
         <img src="${esc(p.image || '/img/ejemplo.svg')}" alt="${esc(p.name)}" loading="lazy">
+        ${p.gallery?.length ? `<img class="alt" src="${esc(p.gallery[0])}" alt="" loading="lazy">` : ''}
         ${p.stock === 1 ? '<img class="badge" src="/marca/sello-cera.png" alt="">' : ''}
       </div>
       ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
@@ -68,8 +69,34 @@ async function load() {
   renderCart(); renderGrid();
 }
 
+function openProduct(id) {
+  const p = products.find((x) => x.id === Number(id)); if (!p) return;
+  const inCart = cart[p.id] || 0; const canAdd = p.stock > inCart;
+  const fotos = [p.image || '/img/ejemplo.svg', ...(p.gallery || [])];
+  $('ficha').innerHTML = `
+    <div class="ficha-fotos">${fotos.map((f) => `<img src="${esc(f)}" alt="${esc(p.name)}">`).join('')}</div>
+    <div class="ficha-info">
+      <button class="link cerrar" data-close>Cerrar</button>
+      <span class="label muted">o-ren / pieza ${String(p.id).padStart(2, '0')}</span>
+      <h2>${esc(p.name)}</h2>
+      <div class="price">${clp(p.price)}</div>
+      ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+      ${stockLabel(p)}
+      <button class="btn" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
+    </div>`;
+  $('ficha').hidden = false; document.body.style.overflow = 'hidden';
+}
+function closeProduct() { $('ficha').hidden = true; document.body.style.overflow = ''; }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeProduct();
+  if (e.key === 'Enter' && e.target.dataset?.open) openProduct(e.target.dataset.open);
+});
+
 document.addEventListener('click', (e) => {
+  const ph = e.target.closest('[data-open]'); if (ph) { openProduct(ph.dataset.open); return; }
   const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.close !== undefined) { closeProduct(); return; }
+  if (t.dataset.add && !$('ficha').hidden) closeProduct();
   if (t.dataset.add) { const id = t.dataset.add; cart[id] = (cart[id] || 0) + 1; save(); $('drawer').classList.add('open'); }
   if (t.dataset.inc) { cart[t.dataset.inc]++; save(); }
   if (t.dataset.dec) { if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; save(); }

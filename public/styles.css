@@ -67,7 +67,6 @@ main { padding:60px 0 0; }
 .card .ph { position:relative; aspect-ratio:4/5; background:var(--bone); overflow:hidden; }
 .card:nth-child(4n+2) .ph, .card:nth-child(4n+4) .ph { background:var(--cream); }
 .card .ph img { width:100%; height:100%; object-fit:contain; padding:12%; mix-blend-mode:multiply; transition:transform .6s ease; }
-.card .ph img[src^="/uploads/"] { object-fit:cover; padding:0; mix-blend-mode:normal; }
 .card:hover .ph img { transform:scale(1.03); }
 .card .info { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px 26px; }
 .card .info .link { text-align:right; }
@@ -82,6 +81,25 @@ main { padding:60px 0 0; }
 .card.soldout .ph::after { content:""; position:absolute; right:14px; bottom:14px; width:56px; aspect-ratio:1;
   background:url(/marca/galgo-durmiendo.png) center/contain no-repeat; }
 .card .ph img.badge { position:absolute; inset:auto 12px 12px auto; width:58px; height:auto; padding:0; mix-blend-mode:normal; transform:rotate(-10deg); }
+
+/* Foto real: llena la celda; la segunda foto aparece al pasar el mouse */
+.card .ph { cursor:pointer; }
+.card .ph img[src^="/productos/"], .card .ph img[src^="/uploads/"] { object-fit:cover; padding:0; mix-blend-mode:normal; }
+.card .ph img.alt { position:absolute; inset:0; opacity:0; transition:opacity .4s ease; }
+.card .ph:hover img.alt { opacity:1; }
+
+/* ---------- Ficha de la pieza ---------- */
+.ficha { position:fixed; inset:0; z-index:9; background:var(--paper); display:grid; grid-template-columns:1.4fr 1fr; overflow:auto; }
+.ficha[hidden] { display:none; }
+.ficha-fotos { display:grid; grid-template-columns:1fr 1fr; }
+.ficha-fotos img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+.ficha-fotos img:first-child { grid-column:1 / -1; }
+.ficha-fotos img[src$=".svg"] { object-fit:contain; padding:14%; background:var(--bone); }
+.ficha-info { position:sticky; top:0; align-self:start; padding:20px 28px; display:flex; flex-direction:column; gap:14px; }
+.ficha-info .cerrar { align-self:flex-end; }
+.ficha-info h2 { font-weight:500; font-size:30px; letter-spacing:-.03em; margin:18px 0 0; }
+.ficha-info p { margin:0; color:var(--muted); line-height:1.55; max-width:42ch; }
+.ficha-info .btn { margin-top:10px; }
 
 /* ---------- Tira editorial con las posturas del galgo ---------- */
 .poses { display:grid; grid-template-columns:repeat(5,1fr); margin-top:60px; }
@@ -152,6 +170,9 @@ td input { width:90px; padding:6px 0; }
   .como ol { grid-template-columns:1fr; }
 }
 @media (max-width:600px) {
+  .ficha { grid-template-columns:1fr; }
+  .ficha-info { position:static; padding:14px 14px 40px; }
+  .ficha-fotos { grid-template-columns:1fr; }
   .nav { padding:12px 14px; }
   .nav-l a + a { display:none; }
   .nav-logo img { height:36px; }

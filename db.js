@@ -52,7 +52,17 @@ function openDb(file) {
       unit_price INTEGER NOT NULL
     );
   `);
+  // Migración: galería de fotos extra por producto (lista JSON de rutas).
+  const cols = db.prepare('PRAGMA table_info(products)').all().map((c) => c.name);
+  if (!cols.includes('gallery')) db.exec("ALTER TABLE products ADD COLUMN gallery TEXT NOT NULL DEFAULT '[]'");
   return db;
+}
+
+function withGallery(p) {
+  if (!p) return p;
+  let g = [];
+  try { g = JSON.parse(p.gallery || '[]'); } catch { g = []; }
+  return { ...p, gallery: Array.isArray(g) ? g : [] };
 }
 
 function createStore(file) {
@@ -71,10 +81,10 @@ function createStore(file) {
   }
 
   const q = {
-    listPublic: db.prepare('SELECT id, name, description, price, stock, image FROM products WHERE active = 1 ORDER BY stock = 0, created_at DESC, id DESC'),
+    listPublic: db.prepare('SELECT id, name, description, price, stock, image, gallery FROM products WHERE active = 1 ORDER BY stock = 0, created_at DESC, id DESC'),
     listAll: db.prepare('SELECT * FROM products ORDER BY id DESC'),
     get: db.prepare('SELECT * FROM products WHERE id = ?'),
-    insert: db.prepare('INSERT INTO products (name, description, price, stock, image, active) VALUES (?, ?, ?, ?, ?, ?)'),
+    insert: db.prepare('INSERT INTO products (name, description, price, stock, image, active, gallery) VALUES (?, ?, ?, ?, ?, ?, ?)'),
     take: db.prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND active = 1 AND stock >= ?'),
     give: db.prepare('UPDATE products SET stock = stock + ? WHERE id = ?'),
     insertOrder: db.prepare(`INSERT INTO orders (customer_name, email, phone, address, total, payment_method, expires_at)
@@ -92,26 +102,26 @@ function createStore(file) {
     db,
     StockError,
 
-    listProducts: () => q.listPublic.all(),
-    listAllProducts: () => q.listAll.all(),
-    getProduct: (id) => q.get.get(id),
+    listProducts: () => q.listPublic.all().map(withGallery),
+    listAllProducts: () => q.listAll.all().map(withGallery),
+    getProduct: (id) => withGallery(q.get.get(id)),
 
-    addProduct({ name, description = '', price, stock, image = '', active = true }) {
-      const r = q.insert.run(name, description, price, stock, image, active ? 1 : 0);
-      return q.get.get(Number(r.lastInsertRowid));
+    addProduct({ name, description = '', price, stock, image = '', active = true, gallery = [] }) {
+      const r = q.insert.run(name, description, price, stock, image, active ? 1 : 0, JSON.stringify(gallery));
+      return withGallery(q.get.get(Number(r.lastInsertRowid)));
     },
 
     updateProduct(id, fields) {
-      const allowed = ['name', 'description', 'price', 'stock', 'image', 'active'];
+      const allowed = ['name', 'description', 'price', 'stock', 'image', 'active', 'gallery'];
       const sets = [];
       const values = [];
       for (const key of allowed) {
         if (fields[key] === undefined) continue;
         sets.push(`${key} = ?`);
-        values.push(key === 'active' ? (fields[key] ? 1 : 0) : fields[key]);
+        values.push(key === 'active' ? (fields[key] ? 1 : 0) : key === 'gallery' ? JSON.stringify(fields[key]) : fields[key]);
       }
       if (sets.length) db.prepare(`UPDATE products SET ${sets.join(', ')} WHERE id = ?`).run(...values, id);
-      return q.get.get(id);
+      return withGallery(q.get.get(id));
     },
 
     // Crea un pedido y reserva el stock. Si algún producto no alcanza, no se reserva nada.
