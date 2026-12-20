@@ -219,8 +219,8 @@ function seedIfEmpty(store) {
   store.addProduct({
     name: 'Jeans deshilachados', price: 39990, stock: 3,
     description: 'Denim lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
-    image: '/productos/jeans-frente.jpg',
-    gallery: ['/productos/jeans-espalda.jpg', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
+    image: '/productos/jeans-frente.webp',
+    gallery: ['/productos/jeans-espalda.webp', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
   });
 }
 
