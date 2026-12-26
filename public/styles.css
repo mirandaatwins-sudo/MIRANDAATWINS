@@ -138,12 +138,17 @@ main { padding:60px 0 0; }
 .ficha .btn.maquina:hover:not(:disabled) { background:var(--red); }
 
 /* ---------- Cómo comprar ---------- */
-.como { padding:60px 16px; }
-.como ol { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
-.como li { border-top:1px solid var(--ink); padding-top:14px; }
-.como .n { font:400 11px/1 var(--mono); color:var(--red); display:block; margin-bottom:22px; }
-.como strong { font-weight:500; font-size:22px; letter-spacing:-.02em; display:block; margin-bottom:8px; }
-.como p { margin:0; color:var(--muted); max-width:34ch; line-height:1.5; }
+.como { padding:40px 16px 70px; }
+.como .tela { margin:0 auto; max-width:900px; }
+.como .tela img { display:block; width:100%; height:auto; }
+.como ol { list-style:none; margin:10px auto 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; }
+.como li { font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.04em; }
+.como .n { display:inline-block; color:#c8161d; margin:0 6px 12px 0; }
+.como li::before { content:""; display:block; height:3px; margin-bottom:16px; border-radius:2px; background:repeating-linear-gradient(90deg, #c8161d 0 10px, transparent 10px 17px); transform:rotate(-.4deg); }
+.como li:nth-child(2)::before { transform:rotate(.5deg); }
+.como strong, .como p span { background:#8f2a2e; color:#fff; padding:2px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; font-weight:400; }
+.como strong { display:inline; font-size:13px; }
+.como p { margin:10px 0 0; line-height:1.85; max-width:36ch; }
 
 /* ---------- Pie ---------- */
 .pie { background:#ece4db url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
