@@ -212,11 +212,6 @@ async function createMpPreference(order, cfg) {
 
 function seedIfEmpty(store) {
   if (store.listAllProducts().length) return;
-  const d = 'Producto de ejemplo: reemplázalo desde /admin.';
-  store.addProduct({ name: 'Chaqueta vintage', description: d, price: 34990, stock: 4, image: '/img/chaqueta.svg', category: 'ropa' });
-  store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg', category: 'accesorios' });
-  store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg', category: 'calzado' });
-  store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg', category: 'accesorios' });
   store.addProduct({
     name: 'Jeans deshilachados', price: 39990, stock: 3, category: 'ropa',
     description: 'Denim azul lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',

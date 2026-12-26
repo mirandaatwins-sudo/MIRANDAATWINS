@@ -72,7 +72,7 @@ main { padding:60px 0 0; }
 .filtros .link { color:var(--muted); }
 .filtros .link.on, .nav a.on { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
 .card h2 small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
 .card { position:relative; display:flex; flex-direction:column; background:var(--paper); }
 .card .meta { display:flex; justify-content:space-between; gap:10px; padding:14px 16px 10px; }
 .card .ph { position:relative; aspect-ratio:4/5; background:var(--bone); overflow:hidden; }
