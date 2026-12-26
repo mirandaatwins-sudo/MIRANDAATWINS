@@ -223,6 +223,12 @@ function seedIfEmpty(store) {
     image: '/productos/jeans-frente.jpg',
     gallery: ['/productos/jeans-espalda.jpg', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
   });
+  store.addProduct({
+    name: 'Pantalón pintado', price: 39990, stock: 3, category: 'ropa',
+    description: 'Denim crudo teñido a mano con paneles de trama pintada en las piernas y pretina con presillas. Corte ancho.',
+    image: '/productos/pantalon-frente.jpg',
+    gallery: ['/productos/pantalon-puerta.jpg', '/productos/pantalon-detalle.jpg'],
+  });
 }
 
 if (require.main === module) {
