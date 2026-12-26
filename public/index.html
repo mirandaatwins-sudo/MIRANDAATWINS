@@ -8,7 +8,7 @@
   <link rel="icon" href="/marca/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&family=Special+Elite&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&family=Special+Elite&family=Reenie+Beanie&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="tienda">
@@ -48,7 +48,7 @@
   </main>
 
   <section class="como" id="como-comprar">
-    <span class="label">¿Cómo comprar?</span>
+    <span class="label">Cómo comprar</span>
     <ol>
       <li><span class="n">01</span><strong>Elige tu pieza</strong><p>Cada modelo tiene 3 o 4 unidades. Lo que ves disponible es lo que queda de verdad.</p></li>
       <li><span class="n">02</span><strong>Resérvala</strong><p>Al comprar, la pieza queda apartada para ti por 24 horas mientras haces la transferencia.</p></li>
@@ -57,7 +57,8 @@
   </section>
 
   <footer class="pie">
-    <img class="pie-wm" src="/marca/hattori-crema.png" alt="hattori">
+    <p class="pie-pregunta">¿Qué has estado esperando<br>con tantas ansias<br>toda tu vida?</p>
+    <img class="pie-wm" src="/marca/hattori-negro.png" alt="hattori">
     <div class="pie-row">
       <span>Piezas elegidas a mano</span>
       <span>Sin reposición</span>
@@ -69,6 +70,7 @@
   <!-- Bordes de tinta irregulares para los sellos de la ficha -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="fotocopia"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3.5"/><feGaussianBlur stdDeviation=".45"/></filter>
   </svg>
 
   <aside class="drawer" id="drawer" aria-label="Carro">
