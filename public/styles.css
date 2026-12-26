@@ -37,7 +37,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
 .nav-l, .nav-r { display:flex; gap:22px; }
 .nav-r { justify-content:flex-end; }
 .nav a { text-decoration:none; }
-.nav-logo img { height:46px; width:auto; }
+.nav-logo img { height:48px; width:auto; }
 
 /* ---------- Portada: dos paneles y el wordmark cruzando la costura ---------- */
 .hero { position:relative; display:grid; grid-template-columns:1fr; height:min(88vh, 860px); min-height:520px; overflow:hidden; }

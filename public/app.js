@@ -92,7 +92,7 @@ function openProduct(id) {
     <div class="ficha-fotos">${fotos.map((f) => `<img src="${esc(f)}" alt="${esc(p.name)}">`).join('')}</div>
     <div class="ficha-info">
       <button class="link cerrar" data-close>Cerrar</button>
-      <span class="label muted">o-ren / pieza ${String(p.id).padStart(2, '0')}</span>
+      <span class="label muted">hattori / pieza ${String(p.id).padStart(2, '0')}</span>
       <h2>${esc(p.name)}</h2>
       <div class="price">${clp(p.price)}</div>
       ${p.description ? `<p>${esc(p.description)}</p>` : ''}
