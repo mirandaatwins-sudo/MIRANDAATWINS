@@ -49,7 +49,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
 .hero-particulas { position:absolute; inset:0; touch-action:pan-y; }
 .hero-panel .label, .hero-foot { z-index:1; }
 .hero-panel .label.r { left:auto; right:16px; }
-.hero-a { background:#dbe6eb url(/marca/fondo-portada.jpg) center / cover no-repeat; }
+.hero-a { background:#e9dccf url(/marca/fondo-portada.jpg) center / cover no-repeat; }
 .hero-dog { width:min(56%, 820px); }
 .hero-dog.run { animation:correr 5.5s ease-in-out infinite alternate; }
 @keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
@@ -57,10 +57,10 @@ button { font:inherit; cursor:pointer; color:inherit; }
   font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); }
 
 /* ---------- Cinta roja ---------- */
-.cinta { background:#eef3f5; color:#5f7f90; overflow:hidden; padding:7px 0; border-top:1px solid rgba(95,127,144,.35); border-bottom:1px solid rgba(95,127,144,.35); }
+.cinta { background:#f2e9df; color:#8a6e5a; overflow:hidden; padding:7px 0; border-top:1px solid rgba(138,110,90,.35); border-bottom:1px solid rgba(138,110,90,.35); }
 .cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
 .cinta-track span { font:400 13px/1 'Special Elite', monospace; letter-spacing:.06em; white-space:nowrap; }
-.cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#5f7f90; opacity:.7; }
+.cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#8a6e5a; opacity:.7; }
 @keyframes cinta { to { transform:translateX(-50%); } }
 }
 
