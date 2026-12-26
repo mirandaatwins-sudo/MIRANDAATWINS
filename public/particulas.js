@@ -26,7 +26,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     // Tamaño del logo igual que la imagen original
-    const w = Math.min(W * (W < 600 ? 0.88 : 0.7), 1000);
+    const w = Math.min(W * (W < 600 ? 0.82 : 0.56), 820, H * 0.62 * src.width / src.height);
     const h = w * src.height / src.width;
     const ox = (W - w) / 2, oy = (H - h) / 2;
     const step = W < 600 ? 3 : 4;
