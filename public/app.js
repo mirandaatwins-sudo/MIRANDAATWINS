@@ -211,10 +211,19 @@ function elegirCategoria(c, scroll) {
 }
 function desdeHash() {
   const h = location.hash.slice(1);
+  // "Cómo comprar" no vive en el inicio: se abre como página aparte desde el menú
+  const como = document.getElementById('como-comprar');
+  const abrir = h === 'como-comprar';
+  como.classList.toggle('abierta', abrir);
+  como.setAttribute('aria-hidden', String(!abrir));
+  document.body.classList.toggle('sin-scroll', abrir);
+  if (abrir) { como.scrollTop = 0; return; }
   if (h === 'piezas') elegirCategoria('', false);
   else if (h in CATEGORIAS) elegirCategoria(h, true);
 }
 addEventListener('hashchange', desdeHash);
+if (location.hash === '#como-comprar') desdeHash();
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && location.hash === '#como-comprar') location.hash = 'piezas'; });
 
 document.addEventListener('click', (e) => {
   const f = e.target.closest('#filtros [data-cat]');

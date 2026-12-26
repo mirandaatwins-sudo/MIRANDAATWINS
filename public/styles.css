@@ -233,3 +233,10 @@ td input { width:90px; padding:6px 0; }
 @keyframes vaiven { 0%,100% { transform:rotate(3.2deg); } 50% { transform:rotate(-3.2deg); } }
 @media (max-width:700px) { .rosario { opacity:.12; } }
 @media (prefers-reduced-motion: reduce) { .rosario img { animation:none; } }
+
+/* Cómo comprar: página aparte que se abre desde el menú, encima del inicio */
+.como { display:none; }
+.como.abierta { display:block; position:fixed; inset:0; z-index:25; overflow-y:auto; overscroll-behavior:contain; animation:como-entra .35s ease; }
+@keyframes como-entra { from { opacity:0; } to { opacity:1; } }
+.como-cerrar { position:fixed; top:18px; right:20px; z-index:2; font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:#3d3129; text-decoration:none; background:rgba(246,240,232,.85); padding:8px 10px; }
+body.sin-scroll { overflow:hidden; }
