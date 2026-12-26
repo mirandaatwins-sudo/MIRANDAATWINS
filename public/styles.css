@@ -129,7 +129,7 @@ main { padding:60px 0 0; }
 .pie-hoja { position:relative; display:grid; grid-template-columns:1fr 112px; gap:0; align-items:center; }
 .caja.tabla > div { display:grid; grid-template-columns:64px 1fr; align-items:baseline; padding:9px 12px; }
 .caja.tabla > div + div { border-top:1px solid #6f6a5d; }
-.pie-hoja .mancha { width:120px; margin-left:-8px; opacity:.88; mix-blend-mode:multiply; }
+.pie-hoja .mancha { width:120px; margin-left:-8px; opacity:.88; mix-blend-mode:multiply; opacity:.9; filter:url(#fotocopia); }
 .sellos { display:flex; flex-wrap:wrap; gap:14px; }
 .sello { font:400 13px/1 "Special Elite", var(--mono); text-transform:uppercase; letter-spacing:.16em; padding:9px 12px; border:2px solid currentColor;
   color:var(--tinta); filter:url(#tinta); transform:rotate(-2.5deg); opacity:.86; }
@@ -148,9 +148,9 @@ main { padding:60px 0 0; }
 
 /* ---------- Pie ---------- */
 .pie { background:#ece4db url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
-.pie-pregunta { margin:0 auto 32px; font:400 clamp(28px, 3.6vw, 52px)/1.05 "Pinyon Script", cursive; color:#24211d; }
+.pie-pregunta { margin:0 auto 32px; font:400 clamp(28px, 3.6vw, 52px)/1.05 "Pinyon Script", cursive; color:#2c2925; opacity:.9; filter:url(#fotocopia); }
 .pie-wm { width:min(18%, 240px); display:block; margin:0 auto; flex:none; mix-blend-mode:multiply; }
-@media (max-width:760px) { .pie-wm { width:42%; } }
+@media (max-width:760px) { .pie-wm { width:42%; } .pie-pregunta { filter:url(#fotocopia-s); } }
 .pie-row { display:flex; justify-content:space-between; margin-top:36px; }
 
 /* ---------- Carro ---------- */
