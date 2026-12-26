@@ -138,7 +138,7 @@ main { padding:60px 0 0; }
 .ficha .btn.maquina:hover:not(:disabled) { background:var(--red); }
 
 /* ---------- Cómo comprar ---------- */
-.como { padding:40px 16px 70px; background:#e9dccf url(/marca/fondo-portada.jpg) center / cover no-repeat; }
+.como { padding:40px 16px 150px; background:linear-gradient(to bottom, rgba(236,228,219,0) 0, rgba(236,228,219,0) calc(100% - 220px), #ece4db 100%), #e9dccf url(/marca/fondo-portada.jpg) center / cover no-repeat; }
 .como .tela { margin:0 auto; max-width:900px; }
 .como .tela img { display:block; width:100%; height:auto; }
 .como ol { list-style:none; margin:10px auto 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; }
@@ -151,7 +151,7 @@ main { padding:60px 0 0; }
 .como p { margin:10px 0 0; line-height:1.85; max-width:36ch; }
 
 /* ---------- Pie ---------- */
-.pie { background:#ece4db url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
+.pie { background:linear-gradient(to bottom, #ece4db 0, rgba(236,228,219,0) 140px), #ece4db url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
 .pie-pregunta { margin:0 auto 32px; font:400 clamp(28px, 3.6vw, 52px)/1.05 "Pinyon Script", cursive; color:#2c2925; opacity:.9; filter:url(#fotocopia); }
 .pie-wm { width:min(18%, 240px); display:block; margin:0 auto; flex:none; mix-blend-mode:multiply; }
 @media (max-width:760px) { .pie-wm { width:42%; } .pie-pregunta { filter:url(#fotocopia-s); } }
