@@ -92,14 +92,10 @@ function openProduct(id) {
   const n = String(p.id).padStart(2, '0');
     const nombreCategoria = nombreCat(p.category || 'ropa');
   $('ficha').innerHTML = `
-    <div class="ficha-foto">
-      <div class="libreta" role="button" tabindex="0" aria-label="Pasar a la siguiente foto">
-        ${fotos.map((f, i) => `<figure class="pagina" style="--g:${[-1.2, .9, -.5, 1.4, -1.6, .6][i % 6]}deg"><img src="${esc(f)}" alt="${esc(p.name)}${i ? `, foto ${i + 1}` : ''}" ${i ? 'loading="lazy"' : ''}></figure>`).join('')}
-        <div class="anillas" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-    </div>
+    <div class="ficha-foto"><figure class="cuadro"><img src="${esc(fotos[0])}" alt="${esc(p.name)}"></figure></div>
     <div class="ficha-hoja">
       <button class="link cerrar" data-close>Cerrar</button>
+      ${fotos.length > 1 ? `<div class="miniaturas">${fotos.slice(1).map((f, i) => `<figure class="cuadro"><img src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}" loading="lazy"></figure>`).join('')}</div>` : ''}
       <div class="datos">
         <div class="fila"><h2>‘${esc(p.name)}’<small>${esc(nombreCategoria)}</small></h2><span>Quedan ${p.stock <= 0 ? '0' : esc(String(p.stock))}</span></div>
         <div class="fila"><span>Precio ${clp(p.price)}</span><span>Nº ${n}</span></div>
@@ -200,24 +196,7 @@ function cerrarZoom(ya) {
   capa.classList.remove('on');
   setTimeout(() => capa.remove(), 420);
 }
-// Libreta: al hacer clic, la página de arriba se da vuelta sobre las anillas y pasa al fondo
-function pasarPagina(lib) {
-  const paginas = lib.querySelectorAll('.pagina');
-  if (paginas.length < 2 || lib.dataset.volteando) return;
-  const arriba = paginas[paginas.length - 1];
-  lib.dataset.volteando = '1';
-  arriba.classList.add('volteando');
-  setTimeout(() => {
-    arriba.classList.remove('volteando');
-    arriba.classList.add('sin-anim');
-    lib.insertBefore(arriba, paginas[0]);
-    void arriba.offsetWidth;
-    arriba.classList.remove('sin-anim');
-    delete lib.dataset.volteando;
-  }, 620);
-}
-$('ficha').addEventListener('click', (e) => { const lib = e.target.closest('.libreta'); if (lib) pasarPagina(lib); });
-$('ficha').addEventListener('keydown', (e) => { const lib = e.target.closest('.libreta'); if (lib && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pasarPagina(lib); } });
+$('ficha').addEventListener('click', (e) => { const im = e.target.closest('.cuadro img'); if (im) abrirZoom(im); });
 
 document.addEventListener('keydown', (e) => {
   if (zoom) { if (e.key === 'Escape') cerrarZoom(); if (e.key === 'ArrowRight') pasarZoom(1); if (e.key === 'ArrowLeft') pasarZoom(-1); return; }
