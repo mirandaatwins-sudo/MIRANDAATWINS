@@ -57,10 +57,11 @@ button { font:inherit; cursor:pointer; color:inherit; }
   font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); }
 
 /* ---------- Cinta roja ---------- */
-.cinta { margin-top:22px; background:#f2e9df; color:#8a6e5a; overflow:hidden; padding:7px 0; border-top:1px solid rgba(138,110,90,.35); border-bottom:1px solid rgba(138,110,90,.35); }
-.cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
-.cinta-track span { font:400 13px/1 'Special Elite', monospace; letter-spacing:.06em; white-space:nowrap; }
-.cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#8a6e5a; opacity:.7; }
+.cinta { margin-top:22px; color:#1b1816; overflow:hidden; padding:16px 0 14px; }
+.cinta-track { display:flex; align-items:center; gap:56px; width:max-content; animation:cinta 46s linear infinite reverse; filter:url(#spray); }
+/* Serif apretada con grano difuso de spray, como impresa y corrida */
+.cinta-track span { font:900 36px/1 'Source Serif 4', 'Times New Roman', serif; font-variation-settings:'opsz' 8; text-transform:uppercase; letter-spacing:-.075em; word-spacing:.08em; white-space:nowrap; opacity:.88; }
+.cinta-track .sep { display:block; flex:none; width:7px; height:7px; border-radius:50%; background:#1b1816; opacity:.7; }
 @keyframes cinta { to { transform:translateX(-50%); } }
 }
 
@@ -231,6 +232,7 @@ td input { width:90px; padding:6px 0; }
 .rosario { position:fixed; top:-2vh; left:50%; height:104vh; width:auto; transform:translateX(-50%); pointer-events:none; z-index:30; mix-blend-mode:multiply; opacity:.16; }
 .rosario img { height:100%; width:auto; display:block; transform-origin:50% 0; animation:vaiven 7s ease-in-out infinite; }
 @keyframes vaiven { 0%,100% { transform:rotate(3.2deg); } 50% { transform:rotate(-3.2deg); } }
+@media (max-width:700px) { .cinta-track span { font-size:24px; } .cinta-track { gap:36px; } }
 @media (max-width:700px) { .rosario { opacity:.12; } }
 @media (prefers-reduced-motion: reduce) { .rosario img { animation:none; } }
 
