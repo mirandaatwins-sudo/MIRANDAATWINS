@@ -57,10 +57,10 @@ button { font:inherit; cursor:pointer; color:inherit; }
   font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); }
 
 /* ---------- Cinta roja ---------- */
-.cinta { background:var(--ink); color:var(--paper); overflow:hidden; padding:12px 0; }
+.cinta { background:#d8dcc1; color:#d4141c; overflow:hidden; padding:7px 0; border-top:1px solid rgba(212,20,28,.35); border-bottom:1px solid rgba(212,20,28,.35); }
 .cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
-.cinta-track span { font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:.14em; white-space:nowrap; }
-.cinta-track .sep { display:block; flex:none; width:6px; height:6px; border-radius:50%; background:var(--red); }
+.cinta-track span { font:400 13px/1 'Special Elite', monospace; letter-spacing:.06em; white-space:nowrap; }
+.cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#d4141c; opacity:.7; }
 @keyframes cinta { to { transform:translateX(-50%); } }
 }
 
