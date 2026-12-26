@@ -139,8 +139,9 @@ main { padding:60px 0 0; }
 
 /* ---------- Cómo comprar ---------- */
 .como { padding:130px 16px 150px; background:linear-gradient(to bottom, #fff 0, rgba(255,255,255,0) 240px), linear-gradient(to bottom, rgba(236,228,219,0) 0, rgba(236,228,219,0) calc(100% - 220px), #ece4db 100%), #e9dccf url(/marca/fondo-portada.jpg) center / cover no-repeat; }
-.como .tela { margin:0 auto; max-width:900px; }
-.como .tela img { display:block; width:100%; height:auto; }
+.como .tela { margin:0 auto; max-width:900px; aspect-ratio:2/1; background:url(/marca/tela-beige.webp) center / contain no-repeat; display:flex; align-items:center; justify-content:center; }
+.como .tela span { font:400 clamp(44px, 7vw, 104px)/1 "Pinyon Script", cursive; color:#3a2e26; opacity:.92; filter:url(#fotocopia); padding-bottom:.1em; }
+@media (max-width:760px) { .como .tela span { filter:url(#fotocopia-s); } }
 .como ol { list-style:none; margin:10px auto 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; }
 .como li { font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.04em; }
 .como .n { display:inline-block; color:#8a6e5a; margin:0 6px 12px 0; }
