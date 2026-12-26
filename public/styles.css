@@ -242,3 +242,15 @@ td input { width:90px; padding:6px 0; }
 @keyframes como-entra { from { opacity:0; } to { opacity:1; } }
 .como-cerrar { position:fixed; top:18px; right:20px; z-index:2; font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:#3d3129; text-decoration:none; background:rgba(246,240,232,.85); padding:8px 10px; }
 body.sin-scroll { overflow:hidden; }
+
+/* Portada: los fondos se van turnando cada 2 segundos con un fundido suave */
+.hero-fondos, .hero-fondos i { position:absolute; inset:0; }
+.hero-fondos i { background:center / cover no-repeat; opacity:0; transition:opacity .7s ease; }
+.hero-fondos i.on { opacity:1; }
+.hero-fondos .f1 { background-image:url(/marca/fondo-portada.jpg); }
+.hero-fondos .f2 { background-image:url(/marca/fondo-papel.jpg); }
+.hero-fondos .f3 { background-image:url(/marca/fondo-yeso.jpg); }
+.hero-fondos .f4 { background-image:url(/marca/fondo-gastado.jpg); }
+.hero-fondos .f5 { background-image:url(/marca/fondo-kraft.jpg); }
+.hero-fondos .f6 { background-image:url(/marca/fondo-flor.jpg); }
+.hero-dog { z-index:1; }

@@ -269,3 +269,16 @@ $('checkout').addEventListener('submit', async (e) => {
 
 load();
 setInterval(load, 60000);
+
+// Portada: cambia el fondo cada 2 segundos (quieto si la persona prefiere menos movimiento)
+(() => {
+  const fondos = document.querySelectorAll('.hero-fondos i');
+  if (fondos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    fondos[i].classList.remove('on');
+    i = (i + 1) % fondos.length;
+    fondos[i].classList.add('on');
+  }, 2000);
+})();
