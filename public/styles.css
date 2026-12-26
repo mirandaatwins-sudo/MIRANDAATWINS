@@ -57,7 +57,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
   font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); }
 
 /* ---------- Cinta roja ---------- */
-.cinta { background:#f2e9df; color:#8a6e5a; overflow:hidden; padding:7px 0; border-top:1px solid rgba(138,110,90,.35); border-bottom:1px solid rgba(138,110,90,.35); }
+.cinta { margin-top:22px; background:#f2e9df; color:#8a6e5a; overflow:hidden; padding:7px 0; border-top:1px solid rgba(138,110,90,.35); border-bottom:1px solid rgba(138,110,90,.35); }
 .cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
 .cinta-track span { font:400 13px/1 'Special Elite', monospace; letter-spacing:.06em; white-space:nowrap; }
 .cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#8a6e5a; opacity:.7; }
@@ -147,7 +147,7 @@ main { padding:60px 0 0; }
 .como p { margin:0; color:var(--muted); max-width:34ch; line-height:1.5; }
 
 /* ---------- Pie ---------- */
-.pie { background:#ece6d8 url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
+.pie { background:#ece4db url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
 .pie-pregunta { margin:0 auto 32px; font:400 clamp(28px, 3.6vw, 52px)/1.05 "Pinyon Script", cursive; color:#2c2925; opacity:.88; filter:url(#fotocopia); }
 .pie-wm { width:min(18%, 240px); display:block; margin:0 auto; flex:none; mix-blend-mode:multiply; opacity:.9; filter:url(#fotocopia); }
 @media (max-width:760px) { .pie-wm { width:42%; } .pie-pregunta, .pie-wm { filter:blur(.3px); } }
