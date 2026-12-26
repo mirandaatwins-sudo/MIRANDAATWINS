@@ -49,7 +49,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
 .hero-particulas { position:absolute; inset:0; touch-action:pan-y; }
 .hero-panel .label, .hero-foot { z-index:1; }
 .hero-panel .label.r { left:auto; right:16px; }
-.hero-a { background:var(--paper); }
+.hero-a { background:radial-gradient(ellipse 40% 24% at 50% 52%, rgba(216,220,193,.9) 35%, rgba(216,220,193,0) 100%), #d8dcc1 url(/marca/patron-portada.jpg) center / auto max(100%, 880px) repeat-x; }
 .hero-dog { width:min(70%, 1000px); }
 .hero-dog.run { animation:correr 5.5s ease-in-out infinite alternate; }
 @keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
