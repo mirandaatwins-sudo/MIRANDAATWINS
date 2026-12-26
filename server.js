@@ -219,15 +219,21 @@ function seedIfEmpty(store) {
   store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg', category: 'accesorios' });
   store.addProduct({
     name: 'Jeans deshilachados', price: 39990, stock: 3, category: 'ropa',
-    description: 'Denim lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
-    image: '/productos/jeans-frente.jpg',
-    gallery: ['/productos/jeans-espalda.jpg', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
+    description: 'Denim azul lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
+    image: '/productos/deshilachado-frente.jpg',
+    gallery: ['/productos/deshilachado-espalda.jpg', '/productos/deshilachado-detalle.jpg'],
+  });
+  store.addProduct({
+    name: 'Jeans negro bordado', price: 39990, stock: 3, category: 'ropa',
+    description: 'Denim negro lavado con paneles deshilachados, bordado rojo en piernas y pretina elástica. Corte ancho.',
+    image: '/productos/negro-frente.jpg',
+    gallery: ['/productos/negro-espalda.jpg', '/productos/negro-detalle.jpg', '/productos/negro-detalle-espalda.jpg'],
   });
   store.addProduct({
     name: 'Pantalón pintado', price: 39990, stock: 3, category: 'ropa',
     description: 'Denim crudo teñido a mano con paneles de trama pintada en las piernas y pretina con presillas. Corte ancho.',
-    image: '/productos/pantalon-frente.jpg',
-    gallery: ['/productos/pantalon-puerta.jpg', '/productos/pantalon-detalle.jpg'],
+    image: '/productos/pintado-frente.jpg',
+    gallery: ['/productos/pintado-espalda.jpg', '/productos/pintado-detalle.jpg'],
   });
 }
 
