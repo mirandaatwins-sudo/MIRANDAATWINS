@@ -103,7 +103,7 @@ function openProduct(id) {
         <button class="btn-hoja" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
       </div>
       <footer class="hoja-pie">
-        <img src="/marca/favicon.png" alt="">
+        <img src="marca/favicon.png" alt="">
         <div><span>hattori ‘piezas’</span><span>Elegidas a mano · sin reposición</span></div>
         <span class="num">${Number(n)}</span>
       </footer>
