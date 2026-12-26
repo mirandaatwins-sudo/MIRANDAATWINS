@@ -226,3 +226,10 @@ td input { width:90px; padding:6px 0; }
 .zoom-cerrar { top:14px; right:16px; }
 .zoom-flecha { top:50%; transform:translateY(-50%); background:rgba(236,228,219,.85); border:0; font:300 34px/1 var(--sans); width:44px; height:64px; cursor:pointer; }
 .zoom-flecha.ant { left:6px; } .zoom-flecha.sig { right:6px; }
+
+/* Rosario que cuelga sobre toda la página y se mece como un péndulo. No recibe clics. */
+.rosario { position:fixed; top:-2vh; left:50%; height:104vh; width:auto; transform:translateX(-50%); pointer-events:none; z-index:30; mix-blend-mode:multiply; opacity:.16; }
+.rosario img { height:100%; width:auto; display:block; transform-origin:50% 0; animation:vaiven 7s ease-in-out infinite; }
+@keyframes vaiven { 0%,100% { transform:rotate(3.2deg); } 50% { transform:rotate(-3.2deg); } }
+@media (max-width:700px) { .rosario { opacity:.12; } }
+@media (prefers-reduced-motion: reduce) { .rosario img { animation:none; } }
