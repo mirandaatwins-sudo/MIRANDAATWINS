@@ -222,3 +222,20 @@ td input { width:90px; padding:6px 0; }
 }
 @media (prefers-reduced-motion:reduce) { .hero-dog.run, .cinta-track { animation:none; } }
 
+
+/* ---------- Zoom de fotos de la ficha ---------- */
+.ficha .cuadro img { cursor:zoom-in; }
+.ficha .cuadro { transition:transform .25s ease, box-shadow .25s ease; will-change:transform; }
+.ficha .cuadro.inclina { box-shadow:0 14px 30px rgba(40,30,20,.14); }
+.zoom { position:fixed; inset:0; z-index:20; background:rgba(236,228,219,0); transition:background .4s ease; cursor:zoom-out; }
+.zoom.on { background:rgba(236,228,219,calc(.96 * var(--velo, 1))); }
+.zoom-img { touch-action:none; cursor:zoom-in; user-select:none; -webkit-user-drag:none; }
+.zoom.lupa .zoom-img { cursor:zoom-out; transition:scale .35s ease, translate .12s linear; box-shadow:none; }
+.zoom.lupa { overflow:hidden; }
+.zoom-img { position:fixed; object-fit:contain; transform-origin:0 0; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .18s ease, translate .35s ease, rotate .35s ease, scale .35s ease; box-shadow:0 18px 50px rgba(40,30,20,.18); }
+.zoom-img.cambia { opacity:0; }
+.zoom-cerrar, .zoom-flecha { position:fixed; z-index:1; opacity:0; transition:opacity .3s ease .15s; color:#2c2925; }
+.zoom.on .zoom-cerrar, .zoom.on .zoom-flecha { opacity:1; }
+.zoom-cerrar { top:14px; right:16px; }
+.zoom-flecha { top:50%; transform:translateY(-50%); background:rgba(236,228,219,.85); border:0; font:300 34px/1 var(--sans); width:44px; height:64px; cursor:pointer; }
+.zoom-flecha.ant { left:6px; } .zoom-flecha.sig { right:6px; }
