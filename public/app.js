@@ -84,22 +84,47 @@ async function load() {
   if (primera && categoria) document.querySelector('#piezas .section-head').scrollIntoView();
 }
 
+// Ficha de la prenda: hoja de cuaderno de estudio (papel, máquina de escribir, notas a mano y sellos)
 function openProduct(id) {
   const p = products.find((x) => x.id === Number(id)); if (!p) return;
   const inCart = cart[p.id] || 0; const canAdd = p.stock > inCart;
   const fotos = [p.image || '/img/ejemplo.svg', ...(p.gallery || [])];
+  const n = String(p.id).padStart(2, '0');
+  const quedan = p.stock <= 0 ? 'agotado' : p.stock === 1 ? 'la última' : `${p.stock} unidades`;
   $('ficha').innerHTML = `
-    <div class="ficha-fotos">${fotos.map((f) => `<img src="${esc(f)}" alt="${esc(p.name)}">`).join('')}</div>
+    <div class="ficha-fotos">
+      <figure class="cuadro principal"><img src="${esc(fotos[0])}" alt="${esc(p.name)}"></figure>
+      ${fotos.length > 1 ? `<div class="tira">${fotos.slice(1).map((f, i) => `<figure class="cuadro"><img src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}" loading="lazy"><figcaption>pieza_${n} / ${String(i + 2).padStart(2, '0')}</figcaption></figure>`).join('')}</div>` : ''}
+    </div>
     <div class="ficha-info">
       <button class="link cerrar" data-close>Cerrar</button>
-      <span class="label muted">hattori / pieza ${String(p.id).padStart(2, '0')}</span>
-      <h2>${esc(p.name)}</h2>
-      <div class="price">${clp(p.price)}</div>
-      ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-      ${stockLabel(p)}
-      <button class="btn" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
+      <header class="hoja-cab">
+        <span class="maquina">Estudio de prenda</span>
+        <span class="sub">/ cuaderno hattori</span>
+      </header>
+      <div class="caja fila">
+        <span class="campo">pieza:</span><h2 class="maquina">${esc(p.name)}</h2>
+        <span class="campo">nº:</span><span class="mano grande">${n}</span>
+      </div>
+      <div class="notas">
+        <span class="campo">notas:</span>
+        ${p.description ? `<p class="mano">${esc(p.description)}</p>` : '<p class="mano">—</p>'}
+      </div>
+      <div class="pie-hoja">
+        <div class="caja tabla">
+          <div><span class="campo">precio:</span><span class="mano">${clp(p.price)}</span></div>
+          <div><span class="campo">quedan:</span><span class="mano">${quedan}</span></div>
+          <div><span class="campo">tipo:</span><span class="mano">${esc(nombreCat(p.category || 'ropa'))}</span></div>
+        </div>
+        <img class="mancha" src="/marca/mancha-tinta.png" alt="">
+      </div>
+      <div class="sellos" aria-label="Sin reposición. Elegida a mano.">
+        <span class="sello">Sin reposición</span><span class="sello rojo">Elegida a mano</span>
+      </div>
+      <button class="btn maquina" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
+      <p class="indice">hattori_2026 &nbsp; pieza_${n} &nbsp; ${esc((p.category || 'ropa'))} &nbsp; 3_o_4_por_modelo &nbsp; cuando_se_van_se_van</p>
     </div>`;
-  $('ficha').hidden = false; document.body.style.overflow = 'hidden';
+  $('ficha').hidden = false; $('ficha').scrollTop = 0; document.body.style.overflow = 'hidden';
 }
 function closeProduct() { $('ficha').hidden = true; document.body.style.overflow = ''; }
 document.addEventListener('keydown', (e) => {

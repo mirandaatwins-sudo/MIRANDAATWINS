@@ -99,17 +99,44 @@ main { padding:60px 0 0; }
 .card .ph:hover img.alt { opacity:1; }
 
 /* ---------- Ficha de la pieza ---------- */
-.ficha { position:fixed; inset:0; z-index:9; background:var(--paper); display:grid; grid-template-columns:1.4fr 1fr; overflow:auto; }
+/* ---------- Ficha de prenda: cuaderno de estudio ---------- */
+.ficha { --papel:#ebe5d6; --tinta:#1b1a17; position:fixed; inset:0; z-index:9; display:grid; grid-template-columns:1.25fr 1fr; overflow:auto; color:var(--tinta);
+  background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .26 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .ficha[hidden] { display:none; }
-.ficha-fotos { display:grid; grid-template-columns:1fr 1fr; }
-.ficha-fotos img { width:100%; aspect-ratio:4/5; object-fit:cover; }
-.ficha-fotos img:first-child { grid-column:1 / -1; }
-.ficha-fotos img[src$=".svg"] { object-fit:contain; padding:14%; background:var(--bone); }
-.ficha-info { position:sticky; top:0; align-self:start; padding:20px 28px; display:flex; flex-direction:column; gap:14px; }
-.ficha-info .cerrar { align-self:flex-end; }
-.ficha-info h2 { font-weight:500; font-size:30px; letter-spacing:-.03em; margin:18px 0 0; }
-.ficha-info p { margin:0; color:var(--muted); line-height:1.55; max-width:42ch; }
-.ficha-info .btn { margin-top:10px; }
+.ficha .maquina { font-family:"Special Elite", var(--mono); font-weight:400; letter-spacing:.01em; }
+.ficha .mano { font-family:"Reenie Beanie", cursive; font-size:27px; line-height:1.05; color:#24231f; }
+.ficha .mano.grande { font-size:52px; line-height:.8; }
+.ficha .campo { font:400 11px/1 var(--mono); color:#5d584c; text-transform:lowercase; }
+.ficha-fotos { padding:36px 28px 40px 36px; display:flex; flex-direction:column; gap:26px; }
+.cuadro { margin:0; border:1px solid #8c8677; padding:16px; background:rgba(255,255,255,.12); }
+.cuadro img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
+.cuadro img[src$=".svg"] { object-fit:contain; padding:14%; background:#e2dccb; }
+.cuadro.principal { width:min(100%, 620px); }
+.tira { display:flex; gap:18px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; }
+.tira .cuadro { flex:0 0 min(46%, 300px); padding:10px; background:#e4dece; border-color:#cfc8b6; scroll-snap-align:start; }
+.tira .cuadro:nth-child(2n) { transform:translateY(14px); }
+.tira figcaption { font:400 10px/1 var(--mono); color:#5d584c; margin-top:8px; }
+.ficha-info { position:sticky; top:0; align-self:start; padding:28px 34px 40px; display:flex; flex-direction:column; gap:22px; }
+.ficha-info .cerrar { align-self:flex-end; color:var(--tinta); }
+.ficha .hoja-cab { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; border:0; padding:0; margin:0; }
+.hoja-cab .maquina { font-size:26px; }
+.hoja-cab .sub { font:italic 400 12px/1 var(--sans); color:#5d584c; }
+.ficha .caja { border:1px solid #6f6a5d; }
+.caja.fila { display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:10px 12px; padding:12px 14px; }
+.caja.fila h2 { margin:0; font-size:clamp(22px, 2.4vw, 32px); line-height:1.05; }
+.notas { display:flex; flex-direction:column; gap:8px; }
+.notas p { margin:0; max-width:30ch; }
+.pie-hoja { position:relative; display:grid; grid-template-columns:1fr 112px; gap:0; align-items:center; }
+.caja.tabla > div { display:grid; grid-template-columns:64px 1fr; align-items:baseline; padding:9px 12px; }
+.caja.tabla > div + div { border-top:1px solid #6f6a5d; }
+.pie-hoja .mancha { width:120px; margin-left:-8px; opacity:.88; mix-blend-mode:multiply; }
+.sellos { display:flex; flex-wrap:wrap; gap:14px; }
+.sello { font:400 13px/1 "Special Elite", var(--mono); text-transform:uppercase; letter-spacing:.16em; padding:9px 12px; border:2px solid currentColor;
+  color:var(--tinta); filter:url(#tinta); transform:rotate(-2.5deg); opacity:.86; }
+.sello.rojo { color:var(--red); transform:rotate(1.8deg); }
+.ficha .btn.maquina { background:var(--tinta); color:var(--papel); font-size:14px; letter-spacing:.08em; text-transform:none; }
+.ficha .btn.maquina:hover:not(:disabled) { background:var(--red); }
+.indice { margin:6px 0 0; font:400 10px/1.9 var(--mono); color:#5d584c; word-spacing:.3em; }
 
 /* ---------- Cómo comprar ---------- */
 .como { padding:60px 16px; }
@@ -170,8 +197,10 @@ td input { width:90px; padding:6px 0; }
 }
 @media (max-width:600px) {
   .ficha { grid-template-columns:1fr; }
-  .ficha-info { position:static; padding:14px 14px 40px; }
-  .ficha-fotos { grid-template-columns:1fr; }
+  .ficha-info { position:static; padding:6px 18px 44px; }
+  .ficha-info .cerrar { position:fixed; top:10px; right:12px; z-index:2; background:var(--papel); padding:8px 10px; border:1px solid #6f6a5d; }
+  .ficha-fotos { padding:52px 18px 10px; }
+  .ficha .mano { font-size:24px; }
   .nav { padding:12px 14px; }
   .nav-l { gap:16px; flex-wrap:wrap; }
   .nav-logo img { height:36px; }

@@ -8,7 +8,7 @@
   <link rel="icon" href="/marca/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&family=Special+Elite&family=Reenie+Beanie&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="tienda">
@@ -76,6 +76,10 @@
   </footer>
 
   <section class="ficha" id="ficha" hidden aria-label="Pieza"></section>
+  <!-- Bordes de tinta irregulares para los sellos de la ficha -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  </svg>
 
   <aside class="drawer" id="drawer" aria-label="Carro">
     <div class="head"><span class="label">Tu carro</span><button class="link" id="closeCart">Cerrar</button></div>
