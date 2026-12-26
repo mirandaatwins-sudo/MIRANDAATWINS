@@ -147,9 +147,9 @@ main { padding:60px 0 0; }
 .como p { margin:0; color:var(--muted); max-width:34ch; line-height:1.5; }
 
 /* ---------- Pie ---------- */
-.pie { background:#ece6d8 url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:90px 16px 18px; text-align:center; }
-.pie-pregunta { margin:0 auto 46px; font:400 clamp(34px, 5.2vw, 76px)/1.05 "Pinyon Script", cursive; color:#2c2925; opacity:.88; filter:url(#fotocopia); }
-.pie-wm { width:min(18%, 240px); display:block; margin:0 auto; mix-blend-mode:multiply; opacity:.9; filter:url(#fotocopia); }
+.pie { background:#ece6d8 url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:40px 16px 18px; text-align:center; display:flex; flex-direction:column; min-height:min(86vh, 760px); }
+.pie-pregunta { margin:auto; font:400 clamp(34px, 5.2vw, 76px)/1.05 "Pinyon Script", cursive; color:#2c2925; opacity:.88; filter:url(#fotocopia); }
+.pie-wm { width:min(18%, 240px); display:block; margin:0 auto; flex:none; mix-blend-mode:multiply; opacity:.9; filter:url(#fotocopia); }
 @media (max-width:760px) { .pie-wm { width:42%; } .pie-pregunta, .pie-wm { filter:blur(.3px); } }
 .pie-row { display:flex; justify-content:space-between; margin-top:40px; }
 
