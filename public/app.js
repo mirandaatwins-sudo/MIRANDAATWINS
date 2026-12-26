@@ -84,44 +84,29 @@ async function load() {
   if (primera && categoria) document.querySelector('#piezas .section-head').scrollIntoView();
 }
 
-// Ficha de la prenda: hoja de cuaderno de estudio (papel, máquina de escribir, notas a mano y sellos)
+// Ficha de la prenda: foto grande a la izquierda y hoja minimalista con miniaturas y datos a la derecha
 function openProduct(id) {
   const p = products.find((x) => x.id === Number(id)); if (!p) return;
   const inCart = cart[p.id] || 0; const canAdd = p.stock > inCart;
   const fotos = [p.image || '/img/ejemplo.svg', ...(p.gallery || [])];
   const n = String(p.id).padStart(2, '0');
-  const quedan = p.stock <= 0 ? 'agotado' : p.stock === 1 ? 'la última' : `${p.stock} unidades`;
+    const nombreCategoria = nombreCat(p.category || 'ropa');
   $('ficha').innerHTML = `
-    <div class="ficha-fotos">
-      <figure class="cuadro principal"><img src="${esc(fotos[0])}" alt="${esc(p.name)}"></figure>
-      ${fotos.length > 1 ? `<div class="tira">${fotos.slice(1).map((f, i) => `<figure class="cuadro"><img src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}" loading="lazy"><figcaption>pieza_${n} / ${String(i + 2).padStart(2, '0')}</figcaption></figure>`).join('')}</div>` : ''}
-    </div>
-    <div class="ficha-info">
+    <div class="ficha-foto"><figure class="cuadro"><img src="${esc(fotos[0])}" alt="${esc(p.name)}"></figure></div>
+    <div class="ficha-hoja">
       <button class="link cerrar" data-close>Cerrar</button>
-      <header class="hoja-cab">
-        <span class="maquina">Estudio de prenda</span>
-        <span class="sub">/ cuaderno hattori</span>
-      </header>
-      <div class="caja fila">
-        <span class="campo">pieza:</span><h2 class="maquina">${esc(p.name)}</h2>
-        <span class="campo">nº:</span><span class="mano grande">${n}</span>
+      ${fotos.length > 1 ? `<div class="miniaturas">${fotos.slice(1).map((f, i) => `<figure class="cuadro"><img src="${esc(f)}" alt="${esc(p.name)}, foto ${i + 2}" loading="lazy"></figure>`).join('')}</div>` : ''}
+      <div class="datos">
+        <div class="fila"><h2>‘${esc(p.name)}’<small>${esc(nombreCategoria)}</small></h2><span>Quedan ${p.stock <= 0 ? '0' : esc(String(p.stock))}</span></div>
+        <div class="fila"><span>Precio ${clp(p.price)}</span><span>Nº ${n}</span></div>
+        ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
+        <button class="btn-hoja" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
       </div>
-      <div class="notas">
-        <span class="campo">notas:</span>
-        ${p.description ? `<p class="mano">${esc(p.description)}</p>` : '<p class="mano">—</p>'}
-      </div>
-      <div class="pie-hoja">
-        <div class="caja tabla">
-          <div><span class="campo">precio:</span><span class="mano">${clp(p.price)}</span></div>
-          <div><span class="campo">quedan:</span><span class="mano">${quedan}</span></div>
-          <div><span class="campo">tipo:</span><span class="mano">${esc(nombreCat(p.category || 'ropa'))}</span></div>
-        </div>
-        <img class="mancha" src="/marca/mancha-tinta.png" alt="">
-      </div>
-      <div class="sellos" aria-label="Sin reposición. Elegida a mano.">
-        <span class="sello">Sin reposición</span><span class="sello rojo">Elegida a mano</span>
-      </div>
-      <button class="btn maquina" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
+      <footer class="hoja-pie">
+        <img src="/marca/favicon.png" alt="">
+        <div><span>hattori ‘piezas’</span><span>Elegidas a mano · sin reposición</span></div>
+        <span class="num">${Number(n)}</span>
+      </footer>
     </div>`;
   $('ficha').hidden = false; $('ficha').scrollTop = 0; document.body.style.overflow = 'hidden';
 }
@@ -132,7 +117,7 @@ let zoom = null;
 function abrirZoom(img) {
   if (zoom) return;
   const fotos = [...$('ficha').querySelectorAll('.cuadro img')];
-  zoom = { fotos, i: fotos.indexOf(img) };
+  zoom = { fotos, i: Math.max(0, fotos.findIndex((f) => f.src === img.src)) };
   const capa = document.createElement('div'); capa.className = 'zoom'; capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-label', 'Foto ampliada');
   capa.innerHTML = '<button class="link zoom-cerrar" aria-label="Cerrar foto">Cerrar</button><button class="zoom-flecha ant" aria-label="Foto anterior">‹</button><button class="zoom-flecha sig" aria-label="Foto siguiente">›</button>';
   const grande = document.createElement('img'); grande.className = 'zoom-img'; capa.appendChild(grande);
@@ -212,15 +197,6 @@ function cerrarZoom(ya) {
   setTimeout(() => capa.remove(), 420);
 }
 $('ficha').addEventListener('click', (e) => { const im = e.target.closest('.cuadro img'); if (im) abrirZoom(im); });
-// Las fotos de la ficha se inclinan siguiendo al puntero, como una lámina que se levanta
-$('ficha').addEventListener('pointermove', (e) => {
-  if (e.pointerType !== 'mouse') return;
-  const f = e.target.closest('.cuadro'); $('ficha').querySelectorAll('.cuadro.inclina').forEach((c) => { if (c !== f) { c.classList.remove('inclina'); c.style.transform = ''; } });
-  if (!f) return; const r = f.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-  f.classList.add('inclina'); f.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
-});
-$('ficha').addEventListener('pointerleave', () => $('ficha').querySelectorAll('.cuadro.inclina').forEach((c) => { c.classList.remove('inclina'); c.style.transform = ''; }));
 
 document.addEventListener('keydown', (e) => {
   if (zoom) { if (e.key === 'Escape') cerrarZoom(); if (e.key === 'ArrowRight') pasarZoom(1); if (e.key === 'ArrowLeft') pasarZoom(-1); return; }

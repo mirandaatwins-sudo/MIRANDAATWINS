@@ -103,39 +103,28 @@ main { padding:60px 0 0; }
 .ficha { --papel:#ece4db; --tinta:#1b1a17; position:fixed; inset:0; z-index:9; display:grid; grid-template-columns:1.25fr 1fr; overflow:auto; color:var(--tinta);
   background:var(--papel) url(/marca/lino.jpg) center / 600px repeat; }
 .ficha[hidden] { display:none; }
-.ficha .maquina { font-family:"Special Elite", var(--mono); font-weight:400; letter-spacing:.01em; }
-.ficha .mano { font-family:"Reenie Beanie", cursive; font-size:27px; line-height:1.05; color:#24231f; }
-.ficha .mano.grande { font-size:52px; line-height:.8; }
-.ficha .campo { font:400 11px/1 var(--mono); color:#5d584c; text-transform:lowercase; }
-.ficha-fotos { padding:36px 28px 40px 36px; display:flex; flex-direction:column; gap:26px; }
-.cuadro { margin:0; border:1px solid #9a8f82; padding:16px; background:rgba(255,255,255,.12); border-color:#9a8f82; }
-.cuadro img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; }
-.cuadro img[src$=".svg"] { object-fit:contain; padding:14%; background:#e2dccb; }
-.cuadro.principal { width:min(100%, 620px); }
-.tira { display:flex; gap:18px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; }
-.tira .cuadro { flex:0 0 min(46%, 300px); padding:10px; background:rgba(255,255,255,.12); border-color:#cfc5b8; scroll-snap-align:start; }
-.tira .cuadro:nth-child(2n) { transform:translateY(14px); }
-.tira figcaption { font:400 10px/1 var(--mono); color:#5d584c; margin-top:8px; }
-.ficha-info { position:sticky; top:0; align-self:start; padding:28px 34px 40px; display:flex; flex-direction:column; gap:22px; }
-.ficha-info .cerrar { align-self:flex-end; color:var(--tinta); }
-.ficha .hoja-cab { display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; border:0; padding:0; margin:0; }
-.hoja-cab .maquina { font-size:26px; }
-.hoja-cab .sub { font:italic 400 12px/1 var(--sans); color:#5d584c; }
-.ficha .caja { border:1px solid #6f6a5d; }
-.caja.fila { display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:10px 12px; padding:12px 14px; }
-.caja.fila h2 { margin:0; font-size:clamp(22px, 2.4vw, 32px); line-height:1.05; }
-.notas { display:flex; flex-direction:column; gap:8px; }
-.notas p { margin:0; max-width:30ch; }
-.pie-hoja { position:relative; display:grid; grid-template-columns:1fr 112px; gap:0; align-items:center; }
-.caja.tabla > div { display:grid; grid-template-columns:64px 1fr; align-items:baseline; padding:9px 12px; }
-.caja.tabla > div + div { border-top:1px solid #6f6a5d; }
-.pie-hoja .mancha { width:120px; margin-left:-8px; opacity:.88; mix-blend-mode:multiply; opacity:.9; filter:url(#fotocopia); }
-.sellos { display:flex; flex-wrap:wrap; gap:14px; }
-.sello { font:400 13px/1 "Special Elite", var(--mono); text-transform:uppercase; letter-spacing:.16em; padding:9px 12px; border:2px solid currentColor;
-  color:var(--tinta); filter:url(#tinta); transform:rotate(-2.5deg); opacity:.86; }
-.sello.rojo { color:var(--red); transform:rotate(1.8deg); }
-.ficha .btn.maquina { background:var(--tinta); color:var(--papel); font-size:14px; letter-spacing:.08em; text-transform:none; }
-.ficha .btn.maquina:hover:not(:disabled) { background:var(--red); }
+.ficha { grid-template-columns:1fr 1fr; font-family:"Courier Prime", var(--mono); }
+.ficha-foto { position:sticky; top:0; height:100vh; height:100dvh; }
+.ficha-foto .cuadro, .ficha-foto img { margin:0; width:100%; height:100%; }
+.ficha-foto img { display:block; object-fit:cover; }
+.ficha-hoja { position:relative; display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; padding:40px 6% 28px; }
+.ficha-hoja .cerrar { position:absolute; top:14px; right:18px; color:var(--tinta); font-family:"Courier Prime", var(--mono); }
+.miniaturas { display:grid; grid-auto-flow:column; grid-auto-columns:calc(50% - 1.5px); gap:3px; margin:14px 0 0; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; }
+.miniaturas .cuadro { scroll-snap-align:start; }
+.miniaturas .cuadro { margin:0; background:#d9d3cb; }
+.miniaturas img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.datos { margin-top:44px; display:flex; flex-direction:column; gap:30px; }
+.datos .fila { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; font-size:15px; }
+.datos h2 { margin:0; font:400 15px/1.35 "Courier Prime", var(--mono); }
+.datos h2 small { display:block; font-size:15px; }
+.datos .desc { margin:0; font-size:13px; line-height:1.6; color:#4a443c; max-width:44ch; }
+.btn-hoja { align-self:flex-start; background:none; border:1px solid var(--tinta); color:var(--tinta); font:400 14px/1 "Courier Prime", var(--mono); padding:12px 22px; cursor:pointer; letter-spacing:.04em; transition:background .2s, color .2s; }
+.btn-hoja:hover:not(:disabled) { background:var(--tinta); color:var(--papel); }
+.btn-hoja:disabled { opacity:.45; cursor:default; }
+.hoja-pie { margin-top:auto; padding-top:40px; display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+.hoja-pie img { width:38px; height:38px; object-fit:contain; border:1px solid var(--tinta); border-radius:50%; padding:6px; }
+.hoja-pie div { display:flex; flex-direction:column; gap:8px; }
+.hoja-pie .num { align-self:start; font-size:13px; }
 
 /* ---------- Cómo comprar ---------- */
 .como { padding:130px 16px 150px; background:linear-gradient(to bottom, #fff 0, rgba(255,255,255,0) 240px), linear-gradient(to bottom, rgba(236,228,219,0) 0, rgba(236,228,219,0) calc(100% - 220px), #ece4db 100%), #e9dccf url(/marca/fondo-portada.jpg) center / cover no-repeat; }
@@ -203,10 +192,10 @@ td input { width:90px; padding:6px 0; }
 }
 @media (max-width:600px) {
   .ficha { grid-template-columns:1fr; }
-  .ficha-info { position:static; padding:6px 18px 44px; }
-  .ficha-info .cerrar { position:fixed; top:10px; right:12px; z-index:2; background:var(--papel); padding:8px 10px; border:1px solid #6f6a5d; }
-  .ficha-fotos { padding:52px 18px 10px; }
-  .ficha .mano { font-size:24px; }
+  .ficha-foto { position:static; height:auto; }
+  .ficha-foto img { aspect-ratio:4/5; height:auto; }
+  .ficha-hoja { min-height:0; padding:18px 18px 28px; }
+  .ficha-hoja .cerrar { position:fixed; top:10px; right:12px; z-index:2; background:var(--papel); padding:8px 10px; border:1px solid var(--tinta); }
   .nav { padding:12px 14px; }
   .nav-l { gap:16px; flex-wrap:wrap; }
   .nav-logo img { height:36px; }
@@ -225,8 +214,6 @@ td input { width:90px; padding:6px 0; }
 
 /* ---------- Zoom de fotos de la ficha ---------- */
 .ficha .cuadro img { cursor:zoom-in; }
-.ficha .cuadro { transition:transform .25s ease, box-shadow .25s ease; will-change:transform; }
-.ficha .cuadro.inclina { box-shadow:0 14px 30px rgba(40,30,20,.14); }
 .zoom { position:fixed; inset:0; z-index:20; background:rgba(236,228,219,0); transition:background .4s ease; cursor:zoom-out; }
 .zoom.on { background:rgba(236,228,219,calc(.96 * var(--velo, 1))); }
 .zoom-img { touch-action:none; cursor:zoom-in; user-select:none; -webkit-user-drag:none; }
