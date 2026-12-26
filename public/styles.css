@@ -138,15 +138,15 @@ main { padding:60px 0 0; }
 .ficha .btn.maquina:hover:not(:disabled) { background:var(--red); }
 
 /* ---------- Cómo comprar ---------- */
-.como { padding:40px 16px 70px; }
+.como { padding:40px 16px 70px; background:#e9dccf url(/marca/fondo-portada.jpg) center / cover no-repeat; }
 .como .tela { margin:0 auto; max-width:900px; }
 .como .tela img { display:block; width:100%; height:auto; }
 .como ol { list-style:none; margin:10px auto 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1100px; }
 .como li { font:400 12px/1 var(--mono); text-transform:uppercase; letter-spacing:.04em; }
-.como .n { display:inline-block; color:#c8161d; margin:0 6px 12px 0; }
-.como li::before { content:""; display:block; height:3px; margin-bottom:16px; border-radius:2px; background:repeating-linear-gradient(90deg, #c8161d 0 10px, transparent 10px 17px); transform:rotate(-.4deg); }
+.como .n { display:inline-block; color:#8a6e5a; margin:0 6px 12px 0; }
+.como li::before { content:""; display:block; height:3px; margin-bottom:16px; border-radius:2px; background:repeating-linear-gradient(90deg, #8a6e5a 0 10px, transparent 10px 17px); transform:rotate(-.4deg); }
 .como li:nth-child(2)::before { transform:rotate(.5deg); }
-.como strong, .como p span { background:#8f2a2e; color:#fff; padding:2px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; font-weight:400; }
+.como strong, .como p span { background:rgba(246,240,232,.85); color:#3d3129; padding:2px 6px; -webkit-box-decoration-break:clone; box-decoration-break:clone; font-weight:400; }
 .como strong { display:inline; font-size:13px; }
 .como p { margin:10px 0 0; line-height:1.85; max-width:36ch; }
 
