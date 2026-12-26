@@ -118,7 +118,8 @@ main { padding:60px 0 0; }
 
 /* ---------- Pie ---------- */
 .pie { background:var(--ink); color:var(--paper); padding:60px 16px 18px; }
-.pie-wm { width:100%; }
+.pie-wm { width:min(38%, 520px); display:block; }
+@media (max-width:760px) { .pie-wm { width:68%; } }
 .pie-row { display:flex; justify-content:space-between; margin-top:40px; }
 
 /* ---------- Carro ---------- */
