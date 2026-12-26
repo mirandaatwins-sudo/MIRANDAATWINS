@@ -148,9 +148,9 @@ main { padding:60px 0 0; }
 
 /* ---------- Pie ---------- */
 .pie { background:#ece4db url(/marca/lino.jpg) center / 600px repeat; color:#3a3631; padding:56px 16px 18px; text-align:center; }
-.pie-pregunta { margin:0 auto 32px; font:400 clamp(28px, 3.6vw, 52px)/1.05 "Pinyon Script", cursive; color:#2c2925; opacity:.88; filter:url(#fotocopia); }
-.pie-wm { width:min(18%, 240px); display:block; margin:0 auto; flex:none; mix-blend-mode:multiply; opacity:.9; filter:url(#fotocopia); }
-@media (max-width:760px) { .pie-wm { width:42%; } .pie-pregunta, .pie-wm { filter:blur(.3px); } }
+.pie-pregunta { margin:0 auto 32px; font:400 clamp(28px, 3.6vw, 52px)/1.05 "Pinyon Script", cursive; color:#24211d; }
+.pie-wm { width:min(18%, 240px); display:block; margin:0 auto; flex:none; mix-blend-mode:multiply; }
+@media (max-width:760px) { .pie-wm { width:42%; } }
 .pie-row { display:flex; justify-content:space-between; margin-top:36px; }
 
 /* ---------- Carro ---------- */
