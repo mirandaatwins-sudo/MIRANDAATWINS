@@ -1,4 +1,4 @@
-// Servidor de la tienda O-REN.
+// Servidor de la tienda HATTORI.
 // Configuración por variables de entorno (ver README.md).
 const express = require('express');
 const multer = require('multer');
@@ -130,7 +130,7 @@ function createApp(store, cfg = config) {
     const ok = cfg.adminPassword && pass.length === cfg.adminPassword.length &&
       crypto.timingSafeEqual(Buffer.from(pass), Buffer.from(cfg.adminPassword));
     if (ok) return next();
-    res.set('WWW-Authenticate', 'Basic realm="O-REN admin"');
+    res.set('WWW-Authenticate', 'Basic realm="HATTORI admin"');
     res.status(401).send(cfg.adminPassword ? 'Acceso restringido' : 'Configura ADMIN_PASSWORD para usar el panel');
   }
 
@@ -234,7 +234,7 @@ if (require.main === module) {
   }, 60 * 1000).unref();
   store.expireOverdue();
   if (!config.adminPassword) console.warn('Aviso: ADMIN_PASSWORD no está configurada; el panel /admin está bloqueado.');
-  createApp(store).listen(config.port, () => console.log(`O-REN tienda en http://localhost:${config.port}`));
+  createApp(store).listen(config.port, () => console.log(`HATTORI tienda en http://localhost:${config.port}`));
 }
 
 module.exports = { createApp, seedIfEmpty };
