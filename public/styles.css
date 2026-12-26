@@ -254,12 +254,3 @@ body.sin-scroll { overflow:hidden; }
 .hero-fondos .f5 { background-image:url(/marca/fondo-kraft.jpg); }
 .hero-fondos .f6 { background-image:url(/marca/fondo-flor.jpg); }
 .hero-dog { z-index:1; }
-
-/* Portada: junto con el fondo se van intercalando las versiones metálicas del logo */
-.hero-logos { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:1; }
-.hero-logos img { position:absolute; width:min(56%, 820px); opacity:0; transition:opacity .7s ease; }
-.hero-logos img.placa { width:min(46%, 660px); box-shadow:0 14px 34px rgba(30,24,18,.22); }
-.hero-logos img.on { opacity:1; }
-.hero-dog { transition:opacity .7s ease; }
-.hero-a.otro-logo .hero-dog { visibility:hidden; }
-@media (max-width:700px) { .hero-logos img { width:82%; } .hero-logos img.placa { width:72%; } }

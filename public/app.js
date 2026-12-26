@@ -273,17 +273,12 @@ setInterval(load, 60000);
 // Portada: cambia el fondo cada 2 segundos (quieto si la persona prefiere menos movimiento)
 (() => {
   const fondos = document.querySelectorAll('.hero-fondos i');
-  const logos = document.querySelectorAll('.hero-logos > *'); // el primero es el logo de tinta
-  const hero = document.querySelector('.hero-a');
   if (fondos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let i = 0;
-  const pasar = () => {
+  setInterval(() => {
     if (document.hidden) return;
-    fondos[i].classList.remove('on'); logos[i % logos.length].classList.remove('on');
+    fondos[i].classList.remove('on');
     i = (i + 1) % fondos.length;
-    fondos[i].classList.add('on'); logos[i % logos.length].classList.add('on');
-    hero.classList.toggle('otro-logo', i % logos.length !== 0);
-  };
-  // espera a que el logo termine de escribirse con tinta antes de empezar a turnar
-  setTimeout(() => setInterval(pasar, 2000), 3000);
+    fondos[i].classList.add('on');
+  }, 2000);
 })();
