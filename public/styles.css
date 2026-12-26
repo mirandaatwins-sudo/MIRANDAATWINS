@@ -49,7 +49,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
 .hero-particulas { position:absolute; inset:0; touch-action:pan-y; }
 .hero-panel .label, .hero-foot { z-index:1; }
 .hero-panel .label.r { left:auto; right:16px; }
-.hero-a { background:radial-gradient(ellipse 38% 22% at 50% 52%, rgba(216,220,193,.75) 30%, rgba(216,220,193,0) 100%), #d8dcc1 url(/marca/patron-portada.jpg) center / auto max(100%, 620px) repeat; }
+.hero-a { background:radial-gradient(ellipse 34% 26% at 50% 50%, rgba(160,184,195,.85) 25%, rgba(160,184,195,0) 100%), #8fabb7 url(/marca/fondo-portada.jpg) center 18% / cover no-repeat; }
 .hero-dog { width:min(56%, 820px); }
 .hero-dog.run { animation:correr 5.5s ease-in-out infinite alternate; }
 @keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
@@ -57,10 +57,10 @@ button { font:inherit; cursor:pointer; color:inherit; }
   font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); }
 
 /* ---------- Cinta roja ---------- */
-.cinta { background:#d8dcc1; color:#d4141c; overflow:hidden; padding:7px 0; border-top:1px solid rgba(212,20,28,.35); border-bottom:1px solid rgba(212,20,28,.35); }
+.cinta { background:#f3ebdd; color:#5f7f90; overflow:hidden; padding:7px 0; border-top:1px solid rgba(95,127,144,.35); border-bottom:1px solid rgba(95,127,144,.35); }
 .cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
 .cinta-track span { font:400 13px/1 'Special Elite', monospace; letter-spacing:.06em; white-space:nowrap; }
-.cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#d4141c; opacity:.7; }
+.cinta-track .sep { display:block; flex:none; width:4px; height:4px; border-radius:50%; background:#5f7f90; opacity:.7; }
 @keyframes cinta { to { transform:translateX(-50%); } }
 }
 
@@ -206,7 +206,7 @@ td input { width:90px; padding:6px 0; }
   .nav-logo img { height:36px; }
   .hero { height:46vh; min-height:340px; }
   .hero-dog { width:82%; }
-  .hero-a { background-size:auto, auto 460px; }
+  .hero-a { background-position:center, center 10%; }
   @keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
     .card .meta, .card .info { padding-left:10px; padding-right:10px; }
   .card .meta { flex-direction:column; gap:6px; min-height:62px; }
@@ -216,12 +216,3 @@ td input { width:90px; padding:6px 0; }
 }
 @media (prefers-reduced-motion:reduce) { .hero-dog.run, .cinta-track { animation:none; } }
 
-/* ---------- Aluminio repujado interactivo (WebGL): luz que sigue al dedo, abolladuras y ondas ---------- */
-.aluminio { border-top:1px solid var(--ink); }
-.v-head { display:flex; justify-content:space-between; gap:16px; padding:16px; }
-.al-stage { position:relative; aspect-ratio:16/7; background:#b9b9b9; overflow:hidden; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; }
-.al-stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
-.al-fallback { position:absolute; left:50%; top:50%; width:46%; transform:translate(-50%,-50%); display:none; }
-.al-stage.sin-gl .al-fallback { display:block; }
-.al-stage.sin-gl { background:#c0c0c0; }
-@media (max-width:760px) { .al-stage { aspect-ratio:4/5; } .al-fallback { width:76%; } }
