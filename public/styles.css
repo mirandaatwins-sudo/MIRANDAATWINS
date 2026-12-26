@@ -1,58 +1,183 @@
-:root { --ink:#111; --paper:#f7f6f2; --muted:#6b6860; --line:#dedbd3; --accent:#111; --ok:#1d6b3a; --warn:#a4470d; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--paper); }
-header { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; padding:18px 24px; background:var(--paper); border-bottom:1px solid var(--line); }
-.logo { font-weight:800; letter-spacing:.35em; font-size:22px; text-decoration:none; color:var(--ink); }
-button { font:inherit; cursor:pointer; }
-.btn { background:var(--accent); color:#fff; border:0; padding:12px 18px; border-radius:2px; letter-spacing:.05em; }
-.btn:disabled { background:#bbb7ad; cursor:not-allowed; }
-.btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--ink); }
-main { max-width:1100px; margin:0 auto; padding:32px 24px 80px; }
-h1 { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:0 0 24px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:28px; }
-.card { display:flex; flex-direction:column; gap:8px; }
-.card img { width:100%; aspect-ratio:1; object-fit:contain; padding:8%; background:#ecebe7; }
-.card.soldout img { filter:grayscale(1); opacity:.55; }
-.card h2 { font-size:16px; margin:4px 0 0; font-weight:600; }
-.card p { margin:0; color:var(--muted); font-size:14px; }
-.price { font-weight:700; }
-.stock { font-size:13px; font-weight:600; }
-.stock.low { color:var(--warn); }
-.stock.out { color:var(--muted); text-transform:uppercase; letter-spacing:.1em; }
-.drawer { position:fixed; inset:0 0 0 auto; width:min(420px,100%); background:#fff; box-shadow:-8px 0 30px rgba(0,0,0,.12); transform:translateX(100%); transition:transform .25s; z-index:10; display:flex; flex-direction:column; }
+/* hattori · estilo editorial: papel, tinta y rojo lacre.
+   Sin sombras, sin esquinas redondeadas: el espacio separa, no las cajas. */
+:root {
+  --ink:#0d0d0d; --paper:#ffffff; --bone:#f2f2f2; --cream:#f7f7f7;
+  --red:#9e1419; --red-deep:#7d0f13; --muted:#6b6b6b; --line:#e6e6e6;
+  --ok:#1d6b3a; --warn:#9e1419;
+  --track:.06em; --label:11px;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:var(--sans); font-size:14px; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; }
+a { color:inherit; }
+button { font:inherit; cursor:pointer; color:inherit; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+
+/* Etiquetas: la voz tipográfica de la marca */
+.label, .nav a, .nav .link, .grid .meta, figcaption, .pie-row, .btn, .link {
+  font:500 var(--label)/1.2 var(--sans); text-transform:uppercase; letter-spacing:var(--track);
+}
+.muted { color:var(--muted); }
+
+/* Botones: texto, sin relleno. El único negro lleno es "Comprar". */
+.link { background:none; border:0; padding:0; }
+.link:hover, .nav a:hover { color:var(--red); }
+.btn { background:var(--ink); color:var(--paper); border:1px solid var(--ink); padding:14px 18px; border-radius:0; }
+.btn:hover { background:var(--red); border-color:var(--red); }
+.btn:disabled { background:transparent; color:var(--muted); border-color:var(--line); cursor:not-allowed; }
+.btn.ghost { background:transparent; color:var(--ink); }
+.btn.ghost:hover { background:var(--ink); color:var(--paper); }
+
+/* ---------- Barra superior ---------- */
+.nav { position:sticky; top:0; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  padding:16px 20px; background:var(--paper); }
+.nav-l, .nav-r { display:flex; gap:22px; }
+.nav-r { justify-content:flex-end; }
+.nav a { text-decoration:none; }
+.nav-logo img { height:48px; width:auto; }
+
+/* ---------- Portada: dos paneles y el wordmark cruzando la costura ---------- */
+.hero { position:relative; display:grid; grid-template-columns:1fr; height:min(88vh, 860px); min-height:520px; overflow:hidden; }
+.hero-panel { position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.hero-panel .label { position:absolute; top:14px; left:16px; }
+.hero-particulas { position:absolute; inset:0; touch-action:pan-y; }
+.hero-panel .label, .hero-foot { z-index:1; }
+.hero-panel .label.r { left:auto; right:16px; }
+.hero-a { background:var(--paper); }
+.hero-dog { width:min(70%, 1000px); }
+.hero-dog.run { animation:correr 5.5s ease-in-out infinite alternate; }
+@keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
+.hero-foot { position:absolute; left:0; right:0; bottom:0; margin:0; display:flex; justify-content:space-between; padding:14px 16px;
+  font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); }
+
+/* ---------- Cinta roja ---------- */
+.cinta { background:var(--ink); color:var(--paper); overflow:hidden; padding:12px 0; }
+.cinta-track { display:flex; align-items:center; gap:28px; width:max-content; animation:cinta 28s linear infinite reverse; }
+.cinta-track span { font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:.14em; white-space:nowrap; }
+.cinta-track .sep { display:block; flex:none; width:6px; height:6px; border-radius:50%; background:var(--red); }
+@keyframes cinta { to { transform:translateX(-50%); } }
+}
+
+/* ---------- Grilla de piezas: sin espacios entre celdas ---------- */
+main { padding:60px 0 0; }
+.section-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 16px; flex-wrap:wrap; padding:0 16px 18px; scroll-margin-top:96px; }
+#countLabel { white-space:nowrap; }
+.filtros { display:flex; flex-wrap:wrap; gap:18px; }
+.filtros .link { color:var(--muted); }
+.filtros .link.on, .nav a.on { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.card h2 small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0; }
+.card { position:relative; display:flex; flex-direction:column; background:var(--paper); }
+.card .meta { display:flex; justify-content:space-between; gap:10px; padding:14px 16px 10px; }
+.card .ph { position:relative; aspect-ratio:4/5; background:var(--bone); overflow:hidden; }
+.card:nth-child(4n+2) .ph, .card:nth-child(4n+4) .ph { background:var(--cream); }
+.card .ph img { width:100%; height:100%; object-fit:contain; padding:12%; mix-blend-mode:multiply; transition:transform .6s ease; }
+.card:hover .ph img { transform:scale(1.03); }
+.card .info { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px 26px; }
+.card .info .link { text-align:right; }
+.card .info .link:disabled { color:var(--muted); cursor:not-allowed; }
+.card h2 { font:inherit; margin:0; }
+.card p.desc { margin:0; padding:0 16px; color:var(--muted); font-size:12px; line-height:1.4; display:none; }
+.price { font-family:var(--mono); font-size:12px; letter-spacing:.02em; }
+.stock { font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
+.stock.low { color:var(--red); }
+.stock.out { color:var(--muted); }
+.card.soldout .ph img { filter:grayscale(1); opacity:.45; }
+.card.soldout .ph::after { content:"Agotado"; position:absolute; right:12px; bottom:12px; background:var(--ink); color:var(--paper); padding:5px 8px; font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:.14em; }
+.card .ph .badge { position:absolute; inset:auto 12px 12px auto; background:var(--red); color:var(--paper); padding:5px 8px; font:500 var(--label)/1 var(--sans); text-transform:uppercase; letter-spacing:.14em; }
+
+/* Foto real: llena la celda; la segunda foto aparece al pasar el mouse */
+.card .ph { cursor:pointer; }
+.card .ph img[src^="/productos/"], .card .ph img[src^="/uploads/"] { object-fit:cover; padding:0; mix-blend-mode:normal; }
+.card .ph img.alt { position:absolute; inset:0; opacity:0; transition:opacity .4s ease; }
+.card .ph:hover img.alt { opacity:1; }
+
+/* ---------- Ficha de la pieza ---------- */
+.ficha { position:fixed; inset:0; z-index:9; background:var(--paper); display:grid; grid-template-columns:1.4fr 1fr; overflow:auto; }
+.ficha[hidden] { display:none; }
+.ficha-fotos { display:grid; grid-template-columns:1fr 1fr; }
+.ficha-fotos img { width:100%; aspect-ratio:4/5; object-fit:cover; }
+.ficha-fotos img:first-child { grid-column:1 / -1; }
+.ficha-fotos img[src$=".svg"] { object-fit:contain; padding:14%; background:var(--bone); }
+.ficha-info { position:sticky; top:0; align-self:start; padding:20px 28px; display:flex; flex-direction:column; gap:14px; }
+.ficha-info .cerrar { align-self:flex-end; }
+.ficha-info h2 { font-weight:500; font-size:30px; letter-spacing:-.03em; margin:18px 0 0; }
+.ficha-info p { margin:0; color:var(--muted); line-height:1.55; max-width:42ch; }
+.ficha-info .btn { margin-top:10px; }
+
+/* ---------- Cómo comprar ---------- */
+.como { padding:60px 16px; }
+.como ol { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+.como li { border-top:1px solid var(--ink); padding-top:14px; }
+.como .n { font:400 11px/1 var(--mono); color:var(--red); display:block; margin-bottom:22px; }
+.como strong { font-weight:500; font-size:22px; letter-spacing:-.02em; display:block; margin-bottom:8px; }
+.como p { margin:0; color:var(--muted); max-width:34ch; line-height:1.5; }
+
+/* ---------- Pie ---------- */
+.pie { background:var(--ink); color:var(--paper); padding:60px 16px 18px; }
+.pie-wm { width:100%; }
+.pie-row { display:flex; justify-content:space-between; margin-top:40px; }
+
+/* ---------- Carro ---------- */
+.drawer { position:fixed; inset:0 0 0 auto; width:min(440px,100%); background:var(--paper); border-left:1px solid var(--ink);
+  transform:translateX(100%); transition:transform .3s ease; z-index:10; display:flex; flex-direction:column; }
 .drawer.open { transform:none; }
 .drawer .head { display:flex; justify-content:space-between; align-items:center; padding:18px 20px; border-bottom:1px solid var(--line); }
 .drawer .body { flex:1; overflow:auto; padding:16px 20px; }
-.line { display:grid; grid-template-columns:56px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
-.line img { width:56px; height:56px; object-fit:cover; }
-.qty { display:flex; align-items:center; gap:6px; }
-.qty button { width:28px; height:28px; border:1px solid var(--line); background:#fff; }
-.total { display:flex; justify-content:space-between; font-weight:700; margin:16px 0; }
-form label { display:block; font-size:13px; margin:10px 0 4px; color:var(--muted); }
-form input, form textarea, form select { width:100%; padding:10px; border:1px solid var(--line); font:inherit; background:#fff; }
-.error { color:#b00020; font-size:14px; margin:10px 0; }
-.notice { background:#fff; border:1px solid var(--line); padding:20px; max-width:560px; white-space:pre-line; }
-.empty { color:var(--muted); }
-table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
-th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
-td input { width:90px; padding:6px; }
-.tag { font-size:12px; padding:2px 8px; border-radius:20px; background:#eee; }
-.tag.pagado { background:#d8f0df; color:var(--ok); }
-.tag.pendiente { background:#fdebd3; color:var(--warn); }
-.tag.pagado_sin_stock { background:#f9d2d2; color:#8a0b0b; }
+.line { display:grid; grid-template-columns:56px 1fr auto; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); }
+.line img { width:56px; height:70px; object-fit:contain; background:var(--bone); }
+.line small { font-family:var(--mono); color:var(--muted); }
+.qty { display:flex; align-items:center; gap:8px; font-family:var(--mono); }
+.qty button { width:28px; height:28px; border:1px solid var(--ink); background:transparent; }
+.qty button:disabled { border-color:var(--line); color:var(--line); }
+.total { display:flex; justify-content:space-between; font-family:var(--mono); margin:18px 0; text-transform:uppercase; }
+form label { display:block; font:500 10px/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); margin:16px 0 6px; color:var(--muted); }
+form input, form textarea, form select { width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--ink); font:inherit; background:transparent; border-radius:0; }
+form input:focus, form textarea:focus, form select:focus { outline:none; border-bottom-color:var(--red); }
+.error { color:var(--red); font-size:13px; margin:12px 0; }
+.empty { color:var(--muted); padding:0 16px; }
 
-/* ---------- Portada: tablero de letras ---------- */
-:root { --red:#d71f1a; --hero-bg:#fbf8f4; --tile:#f6b9c6; --tile2:#f6c08f; }
-.hero { background:var(--hero-bg); padding:clamp(16px,3vw,40px) clamp(16px,3vw,40px) 8px; }
-.xw { position:relative; width:100%; aspect-ratio:var(--cols)/var(--rows);
-  background-image:linear-gradient(#2b2b2b 1px, transparent 1px), linear-gradient(90deg, #2b2b2b 1px, transparent 1px);
-  background-size:calc(100% / var(--cols)) calc(100% / var(--rows)); border-right:1px solid #2b2b2b; border-bottom:1px solid #2b2b2b; }
-.xw > * { position:absolute; left:calc(var(--x) * 100% / var(--cols)); top:calc(var(--y) * 100% / var(--rows));
-  width:calc(var(--w,1) * 100% / var(--cols)); height:calc(var(--h,1) * 100% / var(--rows)); }
-.xw .sq { box-shadow:inset 0 0 0 1px #2b2b2b; }
-.xw .pic { object-fit:contain; mix-blend-mode:multiply; filter:saturate(1.1) contrast(1.05); }
-.xw .t { display:flex; align-items:center; justify-content:center; background:color-mix(in srgb, var(--c) 82%, transparent);
-  box-shadow:inset 0 0 0 1px #2b2b2b; font:600 clamp(9px,1.5vw,20px)/1 "Helvetica Neue",Arial,sans-serif; color:#2b1a1a; }
-.hero-title { display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; padding:clamp(14px,2.5vw,32px) 0 4px;
-  font:700 clamp(34px,6.4vw,88px)/1 "Helvetica Neue",Arial,sans-serif; letter-spacing:-.045em; color:#111; }
-@media (max-width:600px) { .hero-title { font-size:40px; } .hero-title span:last-child { font-size:28px; } }
+/* ---------- Página de pedido ---------- */
+.pedido { max-width:640px; margin:0 auto; padding:60px 16px; }
+.pedido h1 { font-weight:500; font-size:34px; letter-spacing:-.03em; margin:14px 0 28px; }
+.notice { border-top:1px solid var(--ink); padding:20px 0; white-space:pre-line; line-height:1.6; }
+
+/* ---------- Panel (admin) ---------- */
+header:not(.nav) { display:flex; align-items:center; justify-content:space-between; padding:18px 20px; border-bottom:1px solid var(--line); }
+.logo { font:500 13px/1 var(--sans); letter-spacing:.2em; text-transform:uppercase; text-decoration:none; }
+body:not(.tienda) main h1 { font:500 var(--label)/1 var(--sans); letter-spacing:var(--track); text-transform:uppercase; color:var(--muted); margin:0 0 18px; }
+body:not(.tienda) main { max-width:1100px; margin:0 auto; padding:32px 20px 80px; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+th { font:500 10px/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); color:var(--muted); }
+td input { width:90px; padding:6px 0; }
+.tag { font:500 10px/1 var(--sans); text-transform:uppercase; letter-spacing:var(--track); padding:4px 6px; background:var(--bone); }
+.tag.pagado { background:#d8ecdd; color:var(--ok); }
+.tag.pendiente { background:#f4e2d2; color:#8a4510; }
+.tag.pagado_sin_stock { background:#f3d3d3; color:var(--red); }
+
+/* ---------- Celular ---------- */
+@media (max-width:900px) {
+  .grid { grid-template-columns:repeat(2,1fr); }
+  .como ol { grid-template-columns:1fr; }
+}
+@media (max-width:600px) {
+  .ficha { grid-template-columns:1fr; }
+  .ficha-info { position:static; padding:14px 14px 40px; }
+  .ficha-fotos { grid-template-columns:1fr; }
+  .nav { padding:12px 14px; }
+  .nav-l a + a { display:none; }
+  .nav-logo img { height:36px; }
+  .hero { height:72vh; min-height:480px; }
+  .hero-dog { width:88%; }
+  @keyframes correr { from { transform:translateX(-6%); } to { transform:translateX(6%); } }
+    .card .meta, .card .info { padding-left:10px; padding-right:10px; }
+  .card .meta { flex-direction:column; gap:6px; min-height:62px; }
+  .card .info { flex-direction:column; align-items:flex-start; }
+  .card .info .link { text-align:left; }
+  .pie-row { flex-direction:column; gap:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .hero-dog.run, .cinta-track { animation:none; } }

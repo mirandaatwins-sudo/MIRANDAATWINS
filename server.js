@@ -1,4 +1,4 @@
-// Servidor de la tienda O-REN.
+// Servidor de la tienda HATTORI.
 // Configuración por variables de entorno (ver README.md).
 const express = require('express');
 const multer = require('multer');
@@ -130,7 +130,7 @@ function createApp(store, cfg = config) {
     const ok = cfg.adminPassword && pass.length === cfg.adminPassword.length &&
       crypto.timingSafeEqual(Buffer.from(pass), Buffer.from(cfg.adminPassword));
     if (ok) return next();
-    res.set('WWW-Authenticate', 'Basic realm="O-REN admin"');
+    res.set('WWW-Authenticate', 'Basic realm="HATTORI admin"');
     res.status(401).send(cfg.adminPassword ? 'Acceso restringido' : 'Configura ADMIN_PASSWORD para usar el panel');
   }
 
@@ -138,25 +138,31 @@ function createApp(store, cfg = config) {
   admin.use(requireAdmin);
   admin.get('/products', (_req, res) => res.json(store.listAllProducts()));
 
-  function productFields(body, file) {
+  const photos = upload.fields([{ name: 'image', maxCount: 1 }, { name: 'gallery', maxCount: 8 }]);
+
+  function productFields(body, files = {}) {
+    const file = files.image?.[0];
     const f = {};
     if (body.name !== undefined) f.name = String(body.name).trim();
     if (body.description !== undefined) f.description = String(body.description).trim();
     if (body.price !== undefined) f.price = Math.max(0, Math.round(Number(body.price) || 0));
     if (body.stock !== undefined) f.stock = Math.max(0, Math.round(Number(body.stock) || 0));
+    if (body.category !== undefined) f.category = String(body.category).trim().toLowerCase() || 'ropa';
     if (body.active !== undefined) f.active = body.active === true || body.active === 'true' || body.active === 'on' || body.active === '1';
     if (file) f.image = `/uploads/${file.filename}`;
+    if (files.gallery?.length) f.gallery = files.gallery.map((g) => `/uploads/${g.filename}`);
+    if (body.clearGallery === 'true') f.gallery = [];
     return f;
   }
 
-  admin.post('/products', upload.single('image'), (req, res) => {
-    const f = productFields(req.body, req.file);
+  admin.post('/products', photos, (req, res) => {
+    const f = productFields(req.body, req.files);
     if (!f.name || !f.price) return res.status(400).json({ error: 'Nombre y precio son obligatorios' });
     res.json(store.addProduct({ ...f, stock: f.stock ?? 0, active: f.active ?? true }));
   });
 
-  admin.patch('/products/:id', upload.single('image'), (req, res) => {
-    const p = store.updateProduct(Number(req.params.id), productFields(req.body, req.file));
+  admin.patch('/products/:id', photos, (req, res) => {
+    const p = store.updateProduct(Number(req.params.id), productFields(req.body, req.files));
     if (!p) return res.status(404).json({ error: 'Producto no existe' });
     res.json(p);
   });
@@ -207,10 +213,16 @@ async function createMpPreference(order, cfg) {
 function seedIfEmpty(store) {
   if (store.listAllProducts().length) return;
   const d = 'Producto de ejemplo: reemplázalo desde /admin.';
-  store.addProduct({ name: 'Chaqueta vintage', description: d, price: 34990, stock: 4, image: '/img/chaqueta.svg' });
-  store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg' });
-  store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg' });
-  store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg' });
+  store.addProduct({ name: 'Chaqueta vintage', description: d, price: 34990, stock: 4, image: '/img/chaqueta.svg', category: 'ropa' });
+  store.addProduct({ name: 'Bolso de cuero', description: d, price: 24990, stock: 3, image: '/img/bolso.svg', category: 'accesorios' });
+  store.addProduct({ name: 'Zapatillas retro', description: d, price: 29990, stock: 1, image: '/img/zapatilla.svg', category: 'calzado' });
+  store.addProduct({ name: 'Lentes de sol', description: 'Así se ve un producto agotado.', price: 14990, stock: 0, image: '/img/lentes.svg', category: 'accesorios' });
+  store.addProduct({
+    name: 'Jeans deshilachados', price: 39990, stock: 3, category: 'ropa',
+    description: 'Denim lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
+    image: '/productos/jeans-frente.jpg',
+    gallery: ['/productos/jeans-espalda.jpg', '/productos/jeans-detalle-bolsillo.jpg', '/productos/jeans-detalle-costuras.jpg'],
+  });
 }
 
 if (require.main === module) {
@@ -222,7 +234,7 @@ if (require.main === module) {
   }, 60 * 1000).unref();
   store.expireOverdue();
   if (!config.adminPassword) console.warn('Aviso: ADMIN_PASSWORD no está configurada; el panel /admin está bloqueado.');
-  createApp(store).listen(config.port, () => console.log(`O-REN tienda en http://localhost:${config.port}`));
+  createApp(store).listen(config.port, () => console.log(`HATTORI tienda en http://localhost:${config.port}`));
 }
 
 module.exports = { createApp, seedIfEmpty };
