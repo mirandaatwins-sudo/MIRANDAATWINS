@@ -33,7 +33,10 @@ button { font:inherit; cursor:pointer; color:inherit; }
 
 /* ---------- Barra superior ---------- */
 .nav { position:sticky; top:0; z-index:5; display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
-  padding:16px 20px; background:var(--paper); }
+  grid-template-areas:". logo carro" "menu menu menu"; row-gap:14px; padding:16px 20px 12px; background:var(--paper); }
+.nav-logo { grid-area:logo; }
+.nav-r { grid-area:carro; }
+.nav-l { grid-area:menu; justify-content:center; }
 .nav-l, .nav-r { display:flex; gap:22px; }
 .nav-r { justify-content:flex-end; }
 .nav a { text-decoration:none; }
@@ -63,7 +66,7 @@ button { font:inherit; cursor:pointer; color:inherit; }
 
 /* ---------- Grilla de piezas: sin espacios entre celdas ---------- */
 main { padding:60px 0 0; }
-.section-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 16px; flex-wrap:wrap; padding:0 16px 18px; scroll-margin-top:96px; }
+.section-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px 16px; flex-wrap:wrap; padding:0 16px 18px; scroll-margin-top:130px; }
 #countLabel { white-space:nowrap; }
 .filtros { display:flex; flex-wrap:wrap; gap:18px; }
 .filtros .link { color:var(--muted); }
@@ -170,7 +173,7 @@ td input { width:90px; padding:6px 0; }
   .ficha-info { position:static; padding:14px 14px 40px; }
   .ficha-fotos { grid-template-columns:1fr; }
   .nav { padding:12px 14px; }
-  .nav-l a + a { display:none; }
+  .nav-l { gap:16px; flex-wrap:wrap; }
   .nav-logo img { height:36px; }
   .hero { height:72vh; min-height:480px; }
   .hero-dog { width:88%; }

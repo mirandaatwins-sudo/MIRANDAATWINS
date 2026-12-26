@@ -221,7 +221,7 @@ function seedIfEmpty(store) {
     name: 'Jeans deshilachados', price: 39990, stock: 3, category: 'ropa',
     description: 'Denim azul lavado con costuras deshilachadas, bolsillos curvos con broche y ojetillos. Corte ancho.',
     image: '/productos/deshilachado-frente.jpg',
-    gallery: ['/productos/deshilachado-espalda.jpg', '/productos/deshilachado-detalle.jpg'],
+    gallery: ['/productos/deshilachado-espalda.jpg', '/productos/deshilachado-detalle.jpg', '/productos/deshilachado-detalle-espalda.jpg'],
   });
   store.addProduct({
     name: 'Jeans negro bordado', price: 39990, stock: 3, category: 'ropa',
