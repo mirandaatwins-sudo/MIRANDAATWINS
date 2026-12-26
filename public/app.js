@@ -122,7 +122,6 @@ function openProduct(id) {
         <span class="sello">Sin reposición</span><span class="sello rojo">Elegida a mano</span>
       </div>
       <button class="btn maquina" data-add="${p.id}" ${canAdd ? '' : 'disabled'}>${p.stock <= 0 ? 'Agotado' : canAdd ? 'Agregar al carro' : 'Ya las tienes todas'}</button>
-      <p class="indice">hattori_2026 &nbsp; pieza_${n} &nbsp; ${esc((p.category || 'ropa'))} &nbsp; 3_o_4_por_modelo &nbsp; cuando_se_van_se_van</p>
     </div>`;
   $('ficha').hidden = false; $('ficha').scrollTop = 0; document.body.style.overflow = 'hidden';
 }
