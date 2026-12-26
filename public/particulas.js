@@ -1,4 +1,4 @@
-// Portada: el galgo de trama hecho de partículas.
+// Portada: el logo hattori hecho de partículas.
 // Se arma al cargar, las partículas huyen del mouse (o del dedo) y vuelven a su lugar.
 (() => {
   const hero = document.querySelector('.hero-panel');
@@ -25,11 +25,11 @@
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Tamaño del galgo igual que la imagen original
-    const w = Math.min(W * (W < 600 ? 0.84 : 0.62), 820);
+    // Tamaño del logo igual que la imagen original
+    const w = Math.min(W * (W < 600 ? 0.88 : 0.7), 1000);
     const h = w * src.height / src.width;
     const ox = (W - w) / 2, oy = (H - h) / 2;
-    const step = W < 600 ? 4 : 5;
+    const step = W < 600 ? 3 : 4;
     const cols = Math.ceil(w / step), rows = Math.ceil(h / step);
     const off = document.createElement('canvas');
     off.width = cols; off.height = rows;

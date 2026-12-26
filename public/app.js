@@ -37,7 +37,7 @@ function renderGrid() {
       <div class="ph" data-open="${p.id}" role="button" tabindex="0" aria-label="Ver ${esc(p.name)}">
         <img src="${esc(p.image || '/img/ejemplo.svg')}" alt="${esc(p.name)}" loading="lazy">
         ${p.gallery?.length ? `<img class="alt" src="${esc(p.gallery[0])}" alt="" loading="lazy">` : ''}
-        ${p.stock === 1 ? '<img class="badge" src="/marca/sello-cera.png" alt="">' : ''}
+        ${p.stock === 1 ? '<span class="badge">Última</span>' : ''}
       </div>
       ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
       <div class="info">
