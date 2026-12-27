@@ -3,25 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>O-REN · Tienda</title>
+  <title>hattori · piezas elegidas a mano</title>
+  <meta name="description" content="hattori: piezas elegidas a mano, 3 o 4 unidades por modelo. Cuando se van, se van.">
+  <link rel="icon" href="/marca/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono:wght@400&family=Special+Elite&family=Reenie+Beanie&family=Pinyon+Script&family=Courier+Prime&family=Source+Serif+4:opsz,wght@8..60,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <header>
-    <a class="logo" href="/">O-REN</a>
-    <button class="btn ghost" id="openCart">Carro (<span id="cartCount">0</span>)</button>
+<body class="tienda">
+  <header class="nav">
+    <nav class="nav-l">
+      <a href="#piezas" data-cat="">Piezas</a>
+      <a href="#ropa" data-cat="ropa">Ropa</a>
+      <a href="#accesorios" data-cat="accesorios">Accesorios</a>
+      <a href="#como-comprar">Cómo comprar</a>
+    </nav>
+    <a class="nav-logo" href="/" aria-label="hattori, inicio"><img src="/marca/hattori-negro.png" alt="hattori"></a>
+    <div class="nav-r">
+      <a href="https://wa.me/" id="waLink" target="_blank" rel="noopener" hidden>WhatsApp</a>
+      <button class="link" id="openCart">Carro (<span id="cartCount">0</span>)</button>
+    </div>
   </header>
-  <section class="hero" aria-label="O-REN · piezas que se van">
-    <div class="xw" id="xw" aria-hidden="true"></div>
-    <div class="hero-title"><span>o-ren</span><span>piezas que se van</span></div>
+
+  <section class="hero" aria-label="hattori">
+    <div class="hero-panel hero-a">
+      <div class="hero-fondos" aria-hidden="true"><i class="f1 on"></i><i class="f2"></i><i class="f3"></i><i class="f5"></i><i class="f6"></i></div>
+      <img class="hero-dog" src="/marca/hattori-negro.png" alt="hattori">
+    </div>
+    <h1 class="sr-only">hattori</h1>
   </section>
-  <main>
-    <h1>Piezas disponibles · pocas unidades</h1>
-    <div class="grid" id="grid"><p class="empty">Cargando…</p></div>
+
+  <section class="cinta" aria-hidden="true">
+    <div class="cinta-track">
+      <span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i>
+      <span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i>
+      <span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i>
+      <span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i><span>Lo que buscas también te busca</span><i class="sep"></i>
+    </div>
+  </section>
+
+  <main id="piezas">
+    <div class="section-head"><nav class="filtros" id="filtros" aria-label="Categorías"></nav><span class="label muted" id="countLabel"></span></div>
+    <div class="grid" id="grid"><p class="empty label">Cargando…</p></div>
   </main>
 
+  <section class="como" id="como-comprar" aria-hidden="true">
+    <a class="como-cerrar" href="#piezas" aria-label="Cerrar">Cerrar ×</a>
+    <h2 class="tela"><span>Cómo comprar</span></h2>
+    <ol>
+      <li><span class="n">01</span><strong>Elige tu pieza</strong><p><span>Cada modelo tiene 3 o 4 unidades. Lo que ves disponible es lo que queda de verdad.</span></p></li>
+      <li><span class="n">02</span><strong>Resérvala</strong><p><span>Al comprar, la pieza queda apartada para ti por 24 horas mientras haces la transferencia.</span></p></li>
+      <li><span class="n">03</span><strong>Manda el comprobante</strong><p><span>Envíalo por WhatsApp con tu número de pedido. Confirmamos y coordinamos el envío.</span></p></li>
+    </ol>
+  </section>
+
+  <footer class="pie">
+    <p class="pie-pregunta">¿Qué has estado esperando<br>con tantas ansias<br>toda tu vida?</p>
+    <img class="pie-wm" src="/marca/hattori-negro.png" alt="hattori">
+    <div class="pie-row">
+      <span>Piezas elegidas a mano</span>
+      <span>Sin reposición</span>
+      <span>© hattori</span>
+    </div>
+  </footer>
+
+  <section class="ficha" id="ficha" hidden aria-label="Pieza"></section>
+  <!-- Bordes de tinta irregulares para los sellos de la ficha -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="fotocopia"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2.4"/><feGaussianBlur stdDeviation=".35"/></filter>
+    <filter id="spray" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation="1" result="b"/><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="b" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feComponentTransfer in="d"><feFuncA type="discrete" tableValues="0 .15 .4 .65 .85 .95 1"/></feComponentTransfer></filter>
+    <filter id="fotocopia-s"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="1.3"/><feGaussianBlur stdDeviation=".25"/></filter>
+  </svg>
+
   <aside class="drawer" id="drawer" aria-label="Carro">
-    <div class="head"><strong>Tu carro</strong><button class="btn ghost" id="closeCart">Cerrar</button></div>
+    <div class="head"><span class="label">Tu carro</span><button class="link" id="closeCart">Cerrar</button></div>
     <div class="body">
       <div id="lines"></div>
       <div class="total"><span>Total</span><span id="total">$0</span></div>
@@ -37,7 +94,8 @@
       </form>
     </div>
   </aside>
-  <script src="/hero.js"></script>
+  <div class="rosario" aria-hidden="true"><img src="/marca/rosario.png" alt=""></div>
+  <script src="/tinta.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

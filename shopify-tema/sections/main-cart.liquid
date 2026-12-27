@@ -1,0 +1,22 @@
+<div class="carro-pagina">
+  <h1>Tu carro</h1>
+  {%- if cart.item_count > 0 -%}
+  <form action="{{ routes.cart_url }}" method="post">
+    {%- for item in cart.items -%}
+    <div class="carro-linea">
+      {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: alt: item.product.title }}{%- else -%}<span></span>{%- endif -%}
+      <div><a href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<br><small>{{ item.variant.title | escape }}</small>{% endunless %}<br><small>{{ item.final_price | money_without_trailing_zeros }} c/u</small><br><a href="{{ item.url_to_remove }}">Quitar</a></div>
+      <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" {% if item.variant.inventory_management == 'shopify' %}max="{{ item.variant.inventory_quantity }}"{% endif %} aria-label="Cantidad">
+      <span>{{ item.final_line_price | money_without_trailing_zeros }}</span>
+    </div>
+    {%- endfor -%}
+    <div class="carro-total"><span>Total</span><span>{{ cart.total_price | money_without_trailing_zeros }}</span></div>
+    <div class="carro-botones"><button class="btn-hoja" type="submit" name="update">Actualizar</button><button class="btn-hoja" type="submit" name="checkout">Pagar</button></div>
+  </form>
+  {%- else -%}
+  <p>Tu carro está vacío. <a href="{{ routes.all_products_collection_url }}">Ver las piezas</a></p>
+  {%- endif -%}
+</div>
+{% schema %}
+{"name":"Carro"}
+{% endschema %}

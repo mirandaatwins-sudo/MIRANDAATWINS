@@ -1,0 +1,37 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign quedan = v.inventory_quantity
+  assign n = product.id | modulo: 100
+-%}
+<section class="ficha en-pagina" id="ficha" aria-label="Pieza">
+  <div class="ficha-foto"><figure class="cuadro">{{ product.featured_media | image_url: width: 1800 | image_tag: alt: product.title }}</figure></div>
+  <div class="ficha-hoja">
+    <a class="link cerrar" href="{{ routes.all_products_collection_url }}">Cerrar</a>
+    {%- if product.media.size > 1 -%}
+    <div class="miniaturas">
+      {%- for m in product.media offset: 1 -%}<figure class="cuadro">{{ m | image_url: width: 1400 | image_tag: loading: 'lazy', alt: product.title }}</figure>{%- endfor -%}
+    </div>
+    {%- endif -%}
+    <div class="datos">
+      <div class="fila"><h2>‘{{ product.title | escape }}’<small>{{ product.type | default: 'Ropa' | escape }}</small></h2><span>{% if v.inventory_management == 'shopify' %}Quedan {% if quedan > 0 %}{{ quedan }}{% else %}0{% endif %}{% endif %}</span></div>
+      <div class="fila"><span>Precio {{ v.price | money_without_trailing_zeros }}</span><span>Nº {{ n | prepend: '0' | slice: -2, 2 }}</span></div>
+      {%- if product.description != blank -%}<div class="desc">{{ product.description }}</div>{%- endif -%}
+      {%- form 'product', product -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ v.id }}">
+        {%- else -%}
+          <select name="id" class="btn-hoja" style="margin-bottom:14px">{%- for x in product.variants -%}<option value="{{ x.id }}" {% if x == v %}selected{% endif %} {% unless x.available %}disabled{% endunless %}>{{ x.title | escape }}</option>{%- endfor -%}</select>
+        {%- endif -%}
+        <button class="btn-hoja" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Agregar al carro{% else %}Agotado{% endif %}</button>
+      {%- endform -%}
+    </div>
+    <footer class="hoja-pie">
+      <img src="{{ 'sello-h.png' | asset_url }}" alt="hattori" width="256" height="256">
+      <div><span>hattori ‘piezas’</span><span>Elegidas a mano · sin reposición</span></div>
+      <span class="num">{{ n }}</span>
+    </footer>
+  </div>
+</section>
+{% schema %}
+{"name":"Ficha de la pieza"}
+{% endschema %}

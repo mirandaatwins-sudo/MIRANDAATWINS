@@ -1,0 +1,4 @@
+<div class="pagina-texto">{%- for c in collections -%}<p><a href="{{ c.url }}">{{ c.title | escape }}</a></p>{%- endfor -%}</div>
+{% schema %}
+{"name":"Colecciones"}
+{% endschema %}

@@ -1,0 +1,12 @@
+<main id="piezas">
+  <div class="section-head">{%- assign actual = current_tags.first | default: collection.handle -%}{% render 'filtros', actual: actual %}<span class="label muted">{{ collection.products_count }} piezas</span></div>
+  {%- paginate collection.products by 24 -%}
+  <div class="grid">
+    {%- for product in collection.products -%}{% render 'tarjeta', product: product %}{%- else -%}<p class="empty label">Pronto subiremos {{ collection.title | downcase | escape }}.</p>{%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<div class="section-head">{{ paginate | default_pagination }}</div>{%- endif -%}
+  {%- endpaginate -%}
+</main>
+{% schema %}
+{"name":"Colección"}
+{% endschema %}

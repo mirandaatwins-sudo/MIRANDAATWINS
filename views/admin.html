@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>O-REN · Panel</title>
+  <title>HATTORI · Panel</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header><a class="logo" href="/">O-REN</a><span>Panel de la tienda</span></header>
+  <header><a class="logo" href="/">hattori</a><span class="label">Panel de la tienda</span></header>
   <main>
     <h1>Agregar producto</h1>
-    <form id="newProduct" style="background:#fff;border:1px solid var(--line);padding:20px">
+    <form id="newProduct" style="border-top:1px solid var(--ink);padding:4px 0 20px;max-width:520px">
       <label>Nombre</label><input name="name" required>
       <label>Descripción</label><textarea name="description" rows="2"></textarea>
       <label>Precio (CLP, sin puntos)</label><input name="price" type="number" min="1" required>
+      <label>Categoría</label><select name="category"><option value="ropa">Ropa</option><option value="accesorios">Accesorios</option><option value="calzado">Calzado</option></select>
       <label>Stock (unidades)</label><input name="stock" type="number" min="0" value="3" required>
-      <label>Foto</label><input name="image" type="file" accept="image/*">
+      <label>Foto principal</label><input name="image" type="file" accept="image/*">
+      <label>Más fotos (espalda, detalles; hasta 8)</label><input name="gallery" type="file" accept="image/*" multiple>
       <div class="error" id="err" hidden></div>
       <p><button class="btn">Agregar</button></p>
     </form>
 
     <h1 style="margin-top:40px">Productos</h1>
-    <table><thead><tr><th>Foto</th><th>Producto</th><th>Precio</th><th>Stock</th><th>Visible</th><th></th></tr></thead><tbody id="products"></tbody></table>
+    <table><thead><tr><th>Foto</th><th>Producto</th><th>Precio / categoría</th><th>Stock</th><th>Visible</th><th></th></tr></thead><tbody id="products"></tbody></table>
 
     <h1 style="margin-top:40px">Pedidos</h1>
     <table><thead><tr><th>#</th><th>Fecha</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Pago</th><th>Estado</th><th></th></tr></thead><tbody id="orders"></tbody></table>
@@ -37,8 +39,8 @@
       const [products, orders] = await Promise.all([api('/products'), api('/orders')]);
       document.getElementById('products').innerHTML = products.map((p) => `<tr data-id="${p.id}">
         <td><img src="${esc(p.image || '/img/ejemplo.svg')}" width="56" height="56" style="object-fit:cover"></td>
-        <td><input name="name" value="${esc(p.name)}" style="width:100%"><br><small><input name="image" type="file" accept="image/*" style="width:auto"></small></td>
-        <td><input name="price" type="number" value="${p.price}"></td>
+        <td><input name="name" value="${esc(p.name)}" style="width:100%"><br><small>Principal: <input name="image" type="file" accept="image/*" style="width:auto"><br>Más fotos (${p.gallery.length}): <input name="gallery" type="file" accept="image/*" multiple style="width:auto"></small></td>
+        <td><input name="price" type="number" value="${p.price}"><br><select name="category">${['ropa','accesorios','calzado'].map((c) => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('')}</select></td>
         <td><input name="stock" type="number" min="0" value="${p.stock}"></td>
         <td><input name="active" type="checkbox" ${p.active ? 'checked' : ''} style="width:auto"></td>
         <td><button class="btn" data-save="${p.id}">Guardar</button></td></tr>`).join('');
@@ -61,9 +63,10 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.save) {
         const row = b.closest('tr'); const fd = new FormData();
-        for (const n of ['name', 'price', 'stock']) fd.append(n, row.querySelector(`[name=${n}]`).value);
+        for (const n of ['name', 'price', 'stock', 'category']) fd.append(n, row.querySelector(`[name=${n}]`).value);
         fd.append('active', row.querySelector('[name=active]').checked);
         const f = row.querySelector('[name=image]').files[0]; if (f) fd.append('image', f);
+        for (const g of row.querySelector('[name=gallery]').files) fd.append('gallery', g);
         await api('/products/' + b.dataset.save, { method: 'PATCH', body: fd }); load();
       }
       if (b.dataset.paid && confirm('¿Confirmas que recibiste el pago del pedido #' + b.dataset.paid + '?')) { await api('/orders/' + b.dataset.paid + '/paid', { method: 'POST' }); load(); }

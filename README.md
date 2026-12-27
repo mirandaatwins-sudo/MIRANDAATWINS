@@ -1,4 +1,4 @@
-# O-REN · Tienda
+# HATTORI · Tienda
 
 Tienda web para vender piezas de reventa con pocas unidades (3 o 4 por producto).
 

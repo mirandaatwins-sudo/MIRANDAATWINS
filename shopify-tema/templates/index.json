@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "portada": {
+      "type": "hero",
+      "settings": {}
+    },
+    "huincha": {
+      "type": "cinta",
+      "settings": {}
+    },
+    "piezas": {
+      "type": "piezas",
+      "settings": {}
+    },
+    "como": {
+      "type": "como-comprar-inicio",
+      "settings": {}
+    }
+  },
+  "order": [
+    "portada",
+    "huincha",
+    "piezas",
+    "como"
+  ]
+}

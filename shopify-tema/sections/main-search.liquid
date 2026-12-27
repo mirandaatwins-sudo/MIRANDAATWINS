@@ -1,0 +1,7 @@
+<main id="piezas">
+  <div class="section-head"><form action="{{ routes.search_url }}"><input class="btn-hoja" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Buscar"></form><span class="label muted">{{ search.results_count }} resultados</span></div>
+  <div class="grid">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'tarjeta', product: item %}{%- endif -%}{%- endfor -%}</div>
+</main>
+{% schema %}
+{"name":"Búsqueda"}
+{% endschema %}
