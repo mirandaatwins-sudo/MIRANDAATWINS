@@ -88,6 +88,18 @@ if ($('ficha')) $('ficha').addEventListener('click', (e) => { const im = e.targe
 document.addEventListener('keydown', (e) => {
   if (zoom) { if (e.key === 'Escape') cerrarZoom(); if (e.key === 'ArrowRight') pasarZoom(1); if (e.key === 'ArrowLeft') pasarZoom(-1); }
 });
+
+// Cómo comprar: se abre como página aparte cuando la dirección termina en #como-comprar
+function desdeHash() {
+  const como = document.getElementById('como-comprar'); if (!como) return;
+  const abrir = location.hash === '#como-comprar';
+  como.classList.toggle('abierta', abrir); como.setAttribute('aria-hidden', String(!abrir));
+  document.body.classList.toggle('sin-scroll', abrir);
+  if (abrir) como.scrollTop = 0;
+}
+addEventListener('hashchange', desdeHash); desdeHash();
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && location.hash === '#como-comprar') location.hash = 'piezas'; });
+
 // Portada: cambia el fondo cada 2 segundos (quieto si la persona prefiere menos movimiento)
 (() => {
   const fondos = document.querySelectorAll('.hero-fondos i');

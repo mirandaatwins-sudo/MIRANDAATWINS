@@ -10,18 +10,22 @@ idx=open(P+'/index.html').read(); app=open(P+'/app.js').read()
 for f in ['hattori-negro.png','favicon.png','fondo-portada.jpg','fondo-papel.jpg','fondo-yeso.jpg','fondo-kraft.jpg','fondo-flor.jpg','lino.jpg','tela-beige.webp','rosario.png','sello-h.png']:
     shutil.copy(f'{P}/marca/{f}', f'{T}/assets/{f}')
 shutil.copy(P+'/tinta.js', T+'/assets/tinta.js')
+for f in sorted(os.listdir(P+'/productos')):
+    shutil.copy(f'{P}/productos/{f}', f'{T}/assets/pieza-{f}')
 css=open(P+'/styles.css').read()
 css=re.sub(r'url\(/marca/([^)]+)\)', r'url(\1)', css)
 css+='''
 /* ---- Ajustes para Shopify ---- */
 .ficha.en-pagina { position:relative; inset:auto; z-index:auto; overflow:visible; }
 .ficha.en-pagina .cerrar { text-decoration:none; }
+.hero-dog, .pie-wm, .ficha-foto img, .miniaturas img { height:auto; }
+.ficha-foto img { height:100%; }
+.filtros a { text-decoration:none; }
+.filtros a.on { text-decoration:underline; }
 .card .ph img.foto { object-fit:cover; padding:0; mix-blend-mode:normal; }
 .card .ph a { position:absolute; inset:0; }
 .card form { margin:0; }
 .como.en-pagina { display:block; position:static; }
-.filtros a { text-decoration:none; color:inherit; margin-right:18px; }
-.filtros a.on { text-decoration:underline; text-underline-offset:4px; }
 .carro-pagina { min-height:60vh; max-width:820px; margin:0 auto; padding:56px 16px 80px; font-family:"Courier Prime", var(--mono); }
 .carro-pagina h1 { font:400 15px/1.3 "Courier Prime", var(--mono); text-transform:uppercase; letter-spacing:.14em; margin:0 0 30px; }
 .carro-linea { display:grid; grid-template-columns:90px 1fr auto auto; gap:18px; align-items:center; padding:16px 0; border-top:1px solid rgba(27,26,23,.2); }
@@ -36,6 +40,18 @@ w('assets/hattori.css', css)
 m=re.search(r'// Zoom de fotos.*?\n(?=\$\(\'ficha\'\)\.addEventListener)', app, re.S)
 zoomjs=m.group(0)
 fondos=app[app.index('// Portada: cambia el fondo'):]
+desde_hash='''
+// Cómo comprar: se abre como página aparte cuando la dirección termina en #como-comprar
+function desdeHash() {
+  const como = document.getElementById('como-comprar'); if (!como) return;
+  const abrir = location.hash === '#como-comprar';
+  como.classList.toggle('abierta', abrir); como.setAttribute('aria-hidden', String(!abrir));
+  document.body.classList.toggle('sin-scroll', abrir);
+  if (abrir) como.scrollTop = 0;
+}
+addEventListener('hashchange', desdeHash); desdeHash();
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && location.hash === '#como-comprar') location.hash = 'piezas'; });
+'''
 w('assets/tienda.js', f'''
 const $ = (id) => document.getElementById(id);
 {zoomjs}
@@ -43,6 +59,7 @@ if ($('ficha')) $('ficha').addEventListener('click', (e) => {{ const im = e.targ
 document.addEventListener('keydown', (e) => {{
   if (zoom) {{ if (e.key === 'Escape') cerrarZoom(); if (e.key === 'ArrowRight') pasarZoom(1); if (e.key === 'ArrowLeft') pasarZoom(-1); }}
 }});
+{desde_hash}
 {fondos}
 ''')
 
@@ -82,9 +99,9 @@ w('sections/header.liquid', '''
 <header class="nav">
   <nav class="nav-l">
     <a href="{{ routes.all_products_collection_url }}">Piezas</a>
-    <a href="{{ routes.collections_url }}/ropa">Ropa</a>
-    <a href="{{ routes.collections_url }}/accesorios">Accesorios</a>
-    <a href="{{ routes.root_url }}pages/como-comprar">Cómo comprar</a>
+    <a href="{{ routes.all_products_collection_url }}/ropa">Ropa</a>
+    <a href="{{ routes.all_products_collection_url }}/accesorios">Accesorios</a>
+    <a href="{{ routes.root_url }}#como-comprar">Cómo comprar</a>
   </nav>
   <a class="nav-logo" href="{{ routes.root_url }}" aria-label="hattori, inicio"><img src="{{ 'hattori-negro.png' | asset_url }}" alt="hattori" width="1200" height="415"></a>
   <div class="nav-r">
@@ -165,26 +182,41 @@ w('snippets/tarjeta.liquid', '''
 ''')
 w('snippets/filtros.liquid', '''
 <nav class="filtros" aria-label="Categorías">
-  <a href="{{ routes.all_products_collection_url }}" {% if actual == 'all' %}class="on"{% endif %}>Todo</a>
-  <a href="{{ routes.collections_url }}/ropa" {% if actual == 'ropa' %}class="on"{% endif %}>Ropa</a>
-  <a href="{{ routes.collections_url }}/accesorios" {% if actual == 'accesorios' %}class="on"{% endif %}>Accesorios</a>
+  <a class="link {% if actual == 'all' %}on{% endif %}" href="{{ routes.all_products_collection_url }}">Todo</a>
+  <a class="link {% if actual == 'ropa' %}on{% endif %}" href="{{ routes.all_products_collection_url }}/ropa">Ropa</a>
+  <a class="link {% if actual == 'accesorios' %}on{% endif %}" href="{{ routes.all_products_collection_url }}/accesorios">Accesorios</a>
 </nav>
 ''')
 w('sections/piezas.liquid', '''
 {%- assign col = section.settings.coleccion | default: collections.all -%}
 <main id="piezas">
-  <div class="section-head">{% render 'filtros', actual: 'all' %}<span class="label muted">{{ col.products_count }} piezas</span></div>
+  <div class="section-head">{% render 'filtros', actual: 'all' %}<span class="label muted">{% if col.products_count > 0 %}{{ col.products_count }} piezas{% endif %}</span></div>
   <div class="grid">
-    {%- for product in col.products limit: section.settings.cantidad -%}{% render 'tarjeta', product: product %}{%- else -%}<p class="empty label">Pronto subiremos nuevas piezas.</p>{%- endfor -%}
+    {%- for product in col.products limit: section.settings.cantidad -%}{% render 'tarjeta', product: product %}{%- else -%}{% render 'vitrina-muestra' %}{%- endfor -%}
   </div>
 </main>
 {% schema %}
 {"name":"Piezas","settings":[{"type":"collection","id":"coleccion","label":"Colección (vacío = todas las piezas)"},{"type":"range","id":"cantidad","label":"Cuántas mostrar","min":3,"max":48,"step":3,"default":24}],"presets":[{"name":"Piezas"}]}
 {% endschema %}
 ''')
+w('snippets/vitrina-muestra.liquid', '''
+{%- comment -%} Se ve solo mientras la tienda no tiene productos: muestra las 3 piezas para que el diseño se vea completo. {%- endcomment -%}
+{%- assign piezas = 'pintado|negro|deshilachado' | split: '|' -%}
+{%- assign nombres = 'Pantalón pintado|Jeans negro bordado|Jeans deshilachados' | split: '|' -%}
+{%- for p in piezas -%}
+<article class="card">
+  <div class="meta"><h2>{{ nombres[forloop.index0] }}<small>Ropa</small></h2><span class="price">$39.990</span></div>
+  <div class="ph">
+    <img class="foto" src="{{ 'pieza-' | append: p | append: '-frente.jpg' | asset_url }}" alt="{{ nombres[forloop.index0] }}" width="1200" height="1500" loading="lazy">
+    <img class="foto alt" src="{{ 'pieza-' | append: p | append: '-espalda.jpg' | asset_url }}" alt="" width="1200" height="1500" loading="lazy">
+  </div>
+  <div class="info"><span class="stock">Quedan 3</span><span class="link">Muy pronto</span></div>
+</article>
+{%- endfor -%}
+''')
 w('sections/main-collection.liquid', '''
 <main id="piezas">
-  <div class="section-head">{% render 'filtros', actual: collection.handle %}<span class="label muted">{{ collection.products_count }} piezas</span></div>
+  <div class="section-head">{%- assign actual = current_tags.first | default: collection.handle -%}{% render 'filtros', actual: actual %}<span class="label muted">{{ collection.products_count }} piezas</span></div>
   {%- paginate collection.products by 24 -%}
   <div class="grid">
     {%- for product in collection.products -%}{% render 'tarjeta', product: product %}{%- else -%}<p class="empty label">Pronto subiremos {{ collection.title | downcase | escape }}.</p>{%- endfor -%}
@@ -237,6 +269,12 @@ w('sections/main-product.liquid', '''
 ''')
 como=re.search(r'<section class="como".*?</section>', idx, re.S).group(0)
 como=re.sub(r'\s*<a class="como-cerrar".*?</a>','',como).replace('class="como"','class="como en-pagina"').replace(' aria-hidden="true"','')
+como_inicio=re.search(r'<section class="como".*?</section>', idx, re.S).group(0)
+w('sections/como-comprar-inicio.liquid', como_inicio+'''
+{% schema %}
+{"name":"Cómo comprar (se abre desde el menú)","presets":[{"name":"Cómo comprar (menú)"}]}
+{% endschema %}
+''')
 w('sections/como-comprar.liquid', como+'''
 {% schema %}
 {"name":"Cómo comprar","presets":[{"name":"Cómo comprar"}]}
@@ -303,7 +341,7 @@ w('sections/main-password.liquid', '''
 # ---------- templates
 def tpl(name, secs):
     w(f'templates/{name}.json', json.dumps({"sections":{k:{"type":t,"settings":{}} for k,t in secs},"order":[k for k,_ in secs]}, ensure_ascii=False, indent=2))
-tpl('index',[('portada','hero'),('huincha','cinta'),('piezas','piezas')])
+tpl('index',[('portada','hero'),('huincha','cinta'),('piezas','piezas'),('como','como-comprar-inicio')])
 tpl('product',[('main','main-product')])
 tpl('collection',[('main','main-collection')])
 tpl('cart',[('main','main-cart')])

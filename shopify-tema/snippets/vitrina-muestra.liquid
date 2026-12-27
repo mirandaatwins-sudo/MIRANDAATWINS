@@ -1,0 +1,13 @@
+{%- comment -%} Se ve solo mientras la tienda no tiene productos: muestra las 3 piezas para que el diseño se vea completo. {%- endcomment -%}
+{%- assign piezas = 'pintado|negro|deshilachado' | split: '|' -%}
+{%- assign nombres = 'Pantalón pintado|Jeans negro bordado|Jeans deshilachados' | split: '|' -%}
+{%- for p in piezas -%}
+<article class="card">
+  <div class="meta"><h2>{{ nombres[forloop.index0] }}<small>Ropa</small></h2><span class="price">$39.990</span></div>
+  <div class="ph">
+    <img class="foto" src="{{ 'pieza-' | append: p | append: '-frente.jpg' | asset_url }}" alt="{{ nombres[forloop.index0] }}" width="1200" height="1500" loading="lazy">
+    <img class="foto alt" src="{{ 'pieza-' | append: p | append: '-espalda.jpg' | asset_url }}" alt="" width="1200" height="1500" loading="lazy">
+  </div>
+  <div class="info"><span class="stock">Quedan 3</span><span class="link">Muy pronto</span></div>
+</article>
+{%- endfor -%}

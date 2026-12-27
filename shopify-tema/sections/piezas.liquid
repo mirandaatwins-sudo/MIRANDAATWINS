@@ -1,8 +1,8 @@
 {%- assign col = section.settings.coleccion | default: collections.all -%}
 <main id="piezas">
-  <div class="section-head">{% render 'filtros', actual: 'all' %}<span class="label muted">{{ col.products_count }} piezas</span></div>
+  <div class="section-head">{% render 'filtros', actual: 'all' %}<span class="label muted">{% if col.products_count > 0 %}{{ col.products_count }} piezas{% endif %}</span></div>
   <div class="grid">
-    {%- for product in col.products limit: section.settings.cantidad -%}{% render 'tarjeta', product: product %}{%- else -%}<p class="empty label">Pronto subiremos nuevas piezas.</p>{%- endfor -%}
+    {%- for product in col.products limit: section.settings.cantidad -%}{% render 'tarjeta', product: product %}{%- else -%}{% render 'vitrina-muestra' %}{%- endfor -%}
   </div>
 </main>
 {% schema %}

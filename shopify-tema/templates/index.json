@@ -11,11 +11,16 @@
     "piezas": {
       "type": "piezas",
       "settings": {}
+    },
+    "como": {
+      "type": "como-comprar-inicio",
+      "settings": {}
     }
   },
   "order": [
     "portada",
     "huincha",
-    "piezas"
+    "piezas",
+    "como"
   ]
 }
