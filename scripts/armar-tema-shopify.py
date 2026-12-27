@@ -272,7 +272,7 @@ como=re.sub(r'\s*<a class="como-cerrar".*?</a>','',como).replace('class="como"',
 como_inicio=re.search(r'<section class="como".*?</section>', idx, re.S).group(0)
 w('sections/como-comprar-inicio.liquid', como_inicio+'''
 {% schema %}
-{"name":"Cómo comprar (se abre desde el menú)","presets":[{"name":"Cómo comprar (menú)"}]}
+{"name":"Cómo comprar (menú)","presets":[{"name":"Cómo comprar (menú)"}]}
 {% endschema %}
 ''')
 w('sections/como-comprar.liquid', como+'''
