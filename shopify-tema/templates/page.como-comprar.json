@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "como-comprar",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

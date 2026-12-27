@@ -1,0 +1,26 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign quedan = v.inventory_quantity
+  assign con_stock = true
+  if v.inventory_management == 'shopify'
+    assign con_stock = false
+  endif
+-%}
+<article class="card {% unless product.available %}soldout{% endunless %}">
+  <div class="meta"><h2>{{ product.title | escape }}<small>{{ product.type | default: 'Ropa' | escape }}</small></h2><span class="price">{{ product.price | money_without_trailing_zeros }}</span></div>
+  <div class="ph">
+    <a href="{{ product.url }}" aria-label="Ver {{ product.title | escape }}"></a>
+    {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 900 | image_tag: class: 'foto', loading: 'lazy', alt: product.title }}{%- endif -%}
+    {%- if product.media[1] -%}{{ product.media[1] | image_url: width: 900 | image_tag: class: 'foto alt', loading: 'lazy', alt: '' }}{%- endif -%}
+    {%- if product.available and con_stock == false and quedan == 1 -%}<span class="badge">Última</span>{%- endif -%}
+  </div>
+  <div class="info">
+    {%- if product.available == false -%}<span class="stock out">Agotado</span>
+    {%- elsif con_stock -%}<span class="stock">Disponible</span>
+    {%- elsif quedan == 1 -%}<span class="stock low">Última unidad</span>
+    {%- else -%}<span class="stock {% if quedan <= 2 %}low{% endif %}">Quedan {{ quedan }}</span>{%- endif -%}
+    {%- if product.available -%}
+      {%- form 'product', product -%}<input type="hidden" name="id" value="{{ v.id }}"><button class="link" type="submit">Agregar +</button>{%- endform -%}
+    {%- else -%}<span class="link" aria-disabled="true">Se fue</span>{%- endif -%}
+  </div>
+</article>

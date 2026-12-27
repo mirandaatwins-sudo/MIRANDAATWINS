@@ -1,0 +1,11 @@
+<section class="hero" aria-label="hattori">
+  <div class="hero-panel hero-a">
+    <div class="hero-fondos" aria-hidden="true"><i class="f1 on"></i><i class="f2"></i><i class="f3"></i><i class="f5"></i><i class="f6"></i></div>
+    <img class="hero-dog" src="{{ 'hattori-negro.png' | asset_url }}" alt="hattori" width="1200" height="415">
+  </div>
+  <h1 class="sr-only">{{ shop.name }}</h1>
+</section>
+<script src="{{ 'tinta.js' | asset_url }}" defer></script>
+{% schema %}
+{"name":"Portada","presets":[{"name":"Portada"}]}
+{% endschema %}

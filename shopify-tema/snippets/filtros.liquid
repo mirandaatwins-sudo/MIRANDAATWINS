@@ -1,0 +1,5 @@
+<nav class="filtros" aria-label="Categorías">
+  <a href="{{ routes.all_products_collection_url }}" {% if actual == 'all' %}class="on"{% endif %}>Todo</a>
+  <a href="{{ routes.collections_url }}/ropa" {% if actual == 'ropa' %}class="on"{% endif %}>Ropa</a>
+  <a href="{{ routes.collections_url }}/accesorios" {% if actual == 'accesorios' %}class="on"{% endif %}>Accesorios</a>
+</nav>

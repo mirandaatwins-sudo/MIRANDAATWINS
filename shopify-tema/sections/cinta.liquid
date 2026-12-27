@@ -1,0 +1,8 @@
+<section class="cinta" aria-hidden="true">
+  <div class="cinta-track">
+    {%- for i in (1..12) -%}<span>{{ section.settings.texto }}</span><i class="sep"></i>{%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{"name":"Huincha","settings":[{"type":"text","id":"texto","label":"Texto","default":"Lo que buscas también te busca"}],"presets":[{"name":"Huincha"}]}
+{% endschema %}

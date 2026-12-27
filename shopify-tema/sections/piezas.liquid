@@ -1,0 +1,10 @@
+{%- assign col = section.settings.coleccion | default: collections.all -%}
+<main id="piezas">
+  <div class="section-head">{% render 'filtros', actual: 'all' %}<span class="label muted">{{ col.products_count }} piezas</span></div>
+  <div class="grid">
+    {%- for product in col.products limit: section.settings.cantidad -%}{% render 'tarjeta', product: product %}{%- else -%}<p class="empty label">Pronto subiremos nuevas piezas.</p>{%- endfor -%}
+  </div>
+</main>
+{% schema %}
+{"name":"Piezas","settings":[{"type":"collection","id":"coleccion","label":"Colección (vacío = todas las piezas)"},{"type":"range","id":"cantidad","label":"Cuántas mostrar","min":3,"max":48,"step":3,"default":24}],"presets":[{"name":"Piezas"}]}
+{% endschema %}

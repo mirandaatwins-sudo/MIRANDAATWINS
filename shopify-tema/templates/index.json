@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "portada": {
+      "type": "hero",
+      "settings": {}
+    },
+    "huincha": {
+      "type": "cinta",
+      "settings": {}
+    },
+    "piezas": {
+      "type": "piezas",
+      "settings": {}
+    }
+  },
+  "order": [
+    "portada",
+    "huincha",
+    "piezas"
+  ]
+}
